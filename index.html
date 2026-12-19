@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Недумай — ежедневная практика тишины в MAX и Telegram</title>
+    <meta
+      name="description"
+      content="Бесплатное мини-приложение для медитации в полной тишине с таймером, таймлапсами и личной обратной связью от Алексея Зорина."
+    />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23657d70'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         ФИКСИРОВАННОЕ СТЕКЛЯННОЕ МЕНЮ
+         ==================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand" aria-label="Недумай — наверх">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Недумай</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a href="#state" class="nav-link">Зачем</a>
+          <a href="#how" class="nav-link">Как проходит</a>
+          <a href="#coach" class="nav-link">Разбор Алексея</a>
+          <a href="#reviews" class="nav-link">Отзывы</a>
+          <a href="#faq" class="nav-link">Вопросы</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn btn--sm btn--primary btn--desktop-only"
+            data-open-messenger-modal
+          >
+            Попробовать бесплатно
+          </button>
+          <button
+            type="button"
+            class="burger-btn"
+            id="burger-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                id="burger-icon-path"
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Мобильное стеклянное меню -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <a href="#state" class="mobile-link" data-close-drawer>
+        <span>Зачем практиковать</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="#how" class="mobile-link" data-close-drawer>
+        <span>Как проходит практика</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="#coach" class="mobile-link" data-close-drawer>
+        <span>Разбор Алексея Зорина</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="#reviews" class="mobile-link" data-close-drawer>
+        <span>Отзывы участников</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="#faq" class="mobile-link" data-close-drawer>
+        <span>Частые вопросы</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="mobile-drawer-ctas">
+        <a
+          href="https://max.ru/id4345235794_1_bot?startapp=start"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--sm btn--primary"
+        >
+          Открыть в MAX
+        </a>
+        <a
+          href="https://t.me/nedumay_app_bot"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--sm btn--soft"
+        >
+          В Telegram
+        </a>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- ==================================================================
+           01 · ПЕРВЫЙ ЭКРАН (HERO)
+           ================================================================== -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="badge-pill">
+              <span class="badge-pill__dot" aria-hidden="true"></span>
+              <span>Бесплатное приложение в MAX и Telegram</span>
+            </span>
+
+            <h1 class="hero-title">Тишина, чтобы остановить гонку в голове</h1>
+
+            <p class="hero-lead">
+              Сбрасывай напряжение и тревогу за 15 минут в день. Без эзотерики и сложных курсов — с
+              живым разбором каждой твоей практики от Алексея Зорина.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn--primary" data-open-messenger-modal>
+                Попробовать бесплатно
+              </button>
+              <a href="#how" class="btn btn--soft">Как это устроено</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <strong>100+</strong>
+                <span>живых участников</span>
+              </div>
+              <div class="hero-metric">
+                <strong>12 000+ мин</strong>
+                <span>практики в тишине</span>
+              </div>
+              <div class="hero-metric">
+                <strong>Без скачивания</strong>
+                <span>прямо в мессенджере</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <!-- Живой экран практики с настоящим переливом авроры и рабочим таймером -->
+            <div class="hero-phone aurora-surface" id="hero-phone">
+              <div class="aurora-bg" aria-hidden="true">
+                <span class="aurora-blob aurora-blob--sage"></span>
+                <span class="aurora-blob aurora-blob--emerald"></span>
+                <span class="aurora-blob aurora-blob--teal"></span>
+                <span class="aurora-blob aurora-blob--warm"></span>
+              </div>
+              <div class="aurora-frost" aria-hidden="true"></div>
+
+              <div class="hero-phone__top">
+                <div class="hero-phone__status" aria-hidden="true">
+                  <span>9:45</span>
+                  <span>Недумай</span>
+                  <span>•••</span>
+                </div>
+                <span class="hero-phone__day">День 1 из 7</span>
+                <h2 class="hero-phone__title">Остановиться</h2>
+              </div>
+
+              <div class="hero-ring-wrap">
+                <svg
+                  class="hero-ring-svg"
+                  id="hero-ring-svg"
+                  viewBox="0 0 220 220"
+                  aria-hidden="true"
+                ></svg>
+                <button
+                  type="button"
+                  class="hero-pause-btn"
+                  id="hero-pause-btn"
+                  aria-label="Поставить демо-таймер на паузу"
+                  title="Нажми, чтобы поставить на паузу или продолжить"
+                >
+                  <svg
+                    id="hero-pause-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect x="7" y="5.5" width="3.2" height="13" rx="1.6" fill="currentColor" />
+                    <rect x="13.8" y="5.5" width="3.2" height="13" rx="1.6" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="hero-phone__meta">
+                <div class="hero-phone__clock" id="hero-clock">07:32, цель 15 мин</div>
+                <div class="hero-phone__hint">
+                  Таймер идёт в фоне — теперь можно открыть «Камеру» и включить таймлапс
+                </div>
+              </div>
+
+              <div class="hero-phone__finish" aria-hidden="true">Завершить раньше</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           02 · ЗНАКОМОЕ СОСТОЯНИЕ?
+           ================================================================== -->
+      <section class="section" id="state">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Знакомое состояние?</h2>
+            <p class="section-sub">
+              Весь день в делах и телефоне, а к вечеру голова гудит так, что не получается
+              выдохнуть.
+            </p>
+          </div>
+
+          <div class="state-grid">
+            <!-- Карточка 1: Solar Linear Moon Sleep -->
+            <article class="state-card">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21.0672 11.8568L20.4253 11.469L21.0672 11.8568ZM12.1432 2.93276L11.7553 2.29085V2.29085L12.1432 2.93276ZM21.25 12C21.25 17.1086 17.1086 21.25 12 21.25V22.75C17.9371 22.75 22.75 17.9371 22.75 12H21.25ZM12 21.25C6.89137 21.25 2.75 17.1086 2.75 12H1.25C1.25 17.9371 6.06294 22.75 12 22.75V21.25ZM2.75 12C2.75 8.11091 5.15177 4.78269 8.5541 3.41937L7.9977 2.02692C4.04194 3.612 1.25 7.47926 1.25 12H2.75ZM15.5 14.25C12.3244 14.25 9.75 11.6756 9.75 8.5H8.25C8.25 12.5041 11.4959 15.75 15.5 15.75V14.25Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M14 4H17L14 7H17"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M18.5 8.5H20.5L18.5 10.5H20.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <p class="state-card__text">Ложишься спать, а мысли в голове крутятся ещё час</p>
+            </article>
+
+            <!-- Карточка 2: Solar Linear Smartphone -->
+            <article class="state-card">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="5"
+                    y="2"
+                    width="14"
+                    height="20"
+                    rx="4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M10 19H14"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <p class="state-card__text">Тянешься к телефону в любую свободную минуту</p>
+            </article>
+
+            <!-- Карточка 3: Solar Linear Bolt -->
+            <article class="state-card">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M13.2 3L5.8 13.2H12L10.8 21L18.2 10.8H12L13.2 3Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <p class="state-card__text">К вечеру срываешься на близких из-за усталости</p>
+            </article>
+
+            <!-- Карточка 4: Solar Linear Time / History -->
+            <article class="state-card">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3.3 11C3.8 6.5 7.6 3 12.2 3C17.1 3 21.1 7 21.1 12C21.1 17 17.1 21 12.2 21C8.5 21 5.3 18.8 4 15.6"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M2.5 7.8L3.4 11.3L6.9 10.3"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12.2 7.5V12L15.2 13.8"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <p class="state-card__text">Пробовал медитировать сам, но бросал на второй день</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           03 · КАК ПРОХОДИТ ПРАКТИКА (4 полноценных экрана + баннер с авророй)
+           ================================================================== -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Как проходит практика</h2>
+            <p class="section-sub">
+              Первые 7 дней — по одному простому заданию, чтобы спокойно втянуться. Дальше
+              открывается ежедневная практика без ограничений, чтобы держать ударный режим.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <!-- ШАГ 1: Полноценный главный экран День 1 (со стеклянным таймером) -->
+            <article class="step-card">
+              <div class="step-stage">
+                <div class="mini-phone" aria-label="Экран 1: День 1 Остановиться">
+                  <div class="mp-ios-bar" aria-hidden="true">
+                    <span>9:45</span>
+                    <span class="mp-ios-icons">••• 5G ▮</span>
+                  </div>
+                  <div class="mp-max-bar" aria-hidden="true">
+                    <span>✕</span>
+                    <span>Недумай</span>
+                    <span>⋮</span>
+                  </div>
+                  <div class="mp-body">
+                    <div>
+                      <div class="mp-kicker">
+                        <span>📅</span>
+                        <span>День 1 из 7</span>
+                      </div>
+                      <div class="mp-h2">Остановиться</div>
+                      <div class="mp-card-white" style="margin-top: 7px">
+                        <p class="mp-p">
+                          Учимся замечать шум в голове и оставаться в спокойной неподвижности.
+                        </p>
+                        <div class="mp-pill-btn">Полная инструкция к практике ›</div>
+                      </div>
+                    </div>
+
+                    <div class="mp-glass-dial" aria-hidden="true">
+                      <svg viewBox="0 0 120 120">
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="47"
+                          fill="none"
+                          stroke="#e2eae2"
+                          stroke-width="8"
+                        />
+                        <path
+                          d="M 60 13 A 47 47 0 0 1 107 60"
+                          fill="none"
+                          stroke="#657d70"
+                          stroke-width="8"
+                          stroke-linecap="round"
+                        />
+                        <circle
+                          cx="107"
+                          cy="60"
+                          r="6.5"
+                          fill="#ffffff"
+                          stroke="#657d70"
+                          stroke-width="2"
+                        />
+                        <circle cx="60" cy="24" r="1.4" fill="#657d70" />
+                        <circle cx="96" cy="60" r="1.4" fill="#657d70" />
+                        <circle cx="60" cy="96" r="1.3" fill="#b7c2b9" />
+                        <circle cx="24" cy="60" r="1.3" fill="#b7c2b9" />
+                      </svg>
+                      <span class="mp-dial-num">15</span>
+                      <span class="mp-dial-unit">мин</span>
+                    </div>
+
+                    <div>
+                      <div class="mp-seg-label">Включить таймер</div>
+                      <div class="mp-seg">
+                        <span class="is-on">15 мин</span>
+                        <span>25 мин</span>
+                        <span>Своё</span>
+                      </div>
+                      <div class="mp-cta">Начать практику</div>
+                      <div class="mp-tabbar">
+                        <div class="is-on">▶<span>Практика</span></div>
+                        <div>📊<span>Прогресс</span></div>
+                        <div>🏆<span>Рейтинг</span></div>
+                        <div>📖<span>Библиотека</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mp-home-ind" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="step-info">
+                <h3>1. Открываешь день</h3>
+                <p>Короткое задание без воды прямо в мессенджере.</p>
+              </div>
+            </article>
+
+            <!-- ШАГ 2: Полноценный тёмный экран таймера с живой авророй -->
+            <article class="step-card">
+              <div class="step-stage">
+                <div
+                  class="mini-phone mini-phone--dark aurora-surface"
+                  aria-label="Экран 2: Активный таймер практики"
+                >
+                  <div class="aurora-bg" aria-hidden="true">
+                    <span class="aurora-blob aurora-blob--sage"></span>
+                    <span class="aurora-blob aurora-blob--emerald"></span>
+                    <span class="aurora-blob aurora-blob--teal"></span>
+                  </div>
+                  <div class="aurora-frost" aria-hidden="true"></div>
+
+                  <div class="mp-ios-bar" style="position: relative; z-index: 2" aria-hidden="true">
+                    <span>9:45</span>
+                    <span class="mp-ios-icons">••• 5G ▮</span>
+                  </div>
+                  <div
+                    class="mp-max-bar mp-max-bar--dark"
+                    style="position: relative; z-index: 2"
+                    aria-hidden="true"
+                  >
+                    <span>‹</span>
+                    <span>Недумай</span>
+                    <span>⋮</span>
+                  </div>
+
+                  <div class="mp-body">
+                    <div>
+                      <div style="font-size: 8.5px; color: rgba(255, 255, 255, 0.56)">
+                        День 1 из 7
+                      </div>
+                      <div style="font-size: 14px; font-weight: 700; margin-top: 2px">
+                        Остановиться
+                      </div>
+                    </div>
+
+                    <div style="position: relative; width: 142px; height: 142px">
+                      <svg
+                        class="mini-timer-ring"
+                        viewBox="0 0 220 220"
+                        style="width: 100%; height: 100%"
+                        aria-hidden="true"
+                      ></svg>
+                      <div
+                        style="
+                          position: absolute;
+                          inset: 46px;
+                          border-radius: 50%;
+                          background: rgba(255, 255, 255, 0.13);
+                          border: 1px solid rgba(255, 255, 255, 0.25);
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          font-size: 12px;
+                          letter-spacing: 1px;
+                        "
+                        aria-hidden="true"
+                      >
+                        ❚❚
+                      </div>
+                    </div>
+
+                    <div>
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 600;
+                          color: rgba(255, 255, 255, 0.9);
+                        "
+                      >
+                        07:32, цель 15 мин
+                      </div>
+                      <div
+                        style="
+                          font-size: 7.8px;
+                          line-height: 1.35;
+                          color: rgba(255, 255, 255, 0.52);
+                          margin-top: 4px;
+                        "
+                      >
+                        Таймер идёт в фоне — открой «Камеру» и включи таймлапс
+                      </div>
+                    </div>
+
+                    <div
+                      style="
+                        font-size: 9px;
+                        font-weight: 600;
+                        color: rgba(255, 255, 255, 0.48);
+                      "
+                    >
+                      Завершить раньше
+                    </div>
+                  </div>
+                  <div
+                    class="mp-home-ind mp-home-ind--light"
+                    style="position: relative; z-index: 2"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <div class="step-info">
+                <h3>2. Ставишь таймер</h3>
+                <p>Сидишь в тишине от 5 до 60 минут и пишешь таймлапс.</p>
+              </div>
+            </article>
+
+            <!-- ШАГ 3: Полноценный экран сдачи отчёта -->
+            <article class="step-card">
+              <div class="step-stage">
+                <div class="mini-phone" aria-label="Экран 3: Отчёт о практике">
+                  <div class="mp-ios-bar" aria-hidden="true">
+                    <span>9:45</span>
+                    <span class="mp-ios-icons">••• 5G ▮</span>
+                  </div>
+                  <div class="mp-max-bar" aria-hidden="true">
+                    <span>✕</span>
+                    <span>Недумай</span>
+                    <span>⋮</span>
+                  </div>
+
+                  <div class="mp-body" style="gap: 6px">
+                    <img
+                      src="./assets/img/ill-report.webp"
+                      alt=""
+                      class="mp-ill-monk"
+                      loading="lazy"
+                    />
+                    <div class="mp-h2" style="font-size: 13px">Отчёт о практике</div>
+
+                    <div class="mp-min-pill">
+                      <div>
+                        <span class="mp-min-big">15</span>
+                        <span style="font-size: 8.5px; font-weight: 600"> мин</span>
+                      </div>
+                      <div>
+                        <div style="font-size: 8.5px; font-weight: 700">по таймеру</div>
+                        <div style="font-size: 7.5px; color: var(--muted)">
+                          Остановиться, день 1
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style="font-size: 8.5px; font-weight: 700; margin-bottom: 4px">
+                        Таймлапс
+                      </div>
+                      <div class="mp-tl-box">
+                        <img
+                          src="./assets/img/timelapse-preview.png"
+                          alt=""
+                          class="mp-tl-thumb"
+                          loading="lazy"
+                        />
+                        <div style="min-width: 0">
+                          <div style="font-size: 8.5px; font-weight: 700">Таймлапс загружен</div>
+                          <div style="font-size: 7.5px; color: var(--muted); margin: 2px 0">
+                            0:42, 38 МБ
+                          </div>
+                          <div style="font-size: 7.8px; font-weight: 600; color: var(--accent)">
+                            Заменить видео
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style="font-size: 8.5px; font-weight: 700; margin-bottom: 4px">
+                        Как прошла практика?
+                      </div>
+                      <div class="mp-textarea">
+                        После практики стало спокойнее. Плечи всё ещё напряжены — как их
+                        расслабить?
+                      </div>
+                    </div>
+
+                    <div class="mp-cta" style="margin-top: 2px">Отправить отчёт</div>
+                  </div>
+                  <div class="mp-home-ind" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="step-info">
+                <h3>3. Сдаёшь отчёт</h3>
+                <p>Прикрепляешь видео и пару строк о своём состоянии.</p>
+              </div>
+            </article>
+
+            <!-- ШАГ 4: Полноценный экран со шторкой своего отчёта и ответом Алексея -->
+            <article class="step-card">
+              <div class="step-stage">
+                <div class="mini-phone" aria-label="Экран 4: Разбор практики от Алексея">
+                  <div class="mp-ios-bar" aria-hidden="true">
+                    <span>9:45</span>
+                    <span class="mp-ios-icons">••• 5G ▮</span>
+                  </div>
+                  <div class="mp-max-bar" aria-hidden="true">
+                    <span>✕</span>
+                    <span>Недумай</span>
+                    <span>⋮</span>
+                  </div>
+
+                  <div style="flex: 1; position: relative; overflow: hidden">
+                    <div class="mp-stats-bg" aria-hidden="true">
+                      <div style="font-size: 13px; font-weight: 700">Статистика</div>
+                      <div class="mp-streak-card">
+                        <div>
+                          <div style="font-size: 8px; color: var(--muted)">🔥 Без пропусков</div>
+                          <div style="font-size: 13px; font-weight: 700; margin-top: 2px">
+                            4 <span style="font-size: 8.5px">дня без пропуска</span>
+                          </div>
+                        </div>
+                        <img
+                          src="./assets/img/stats-cat.webp"
+                          alt=""
+                          style="width: 44px; height: 44px; object-fit: contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="mp-sheet-scrim">
+                      <div class="mp-sheet">
+                        <div class="mp-sheet-handle" aria-hidden="true"></div>
+                        <div>
+                          <div style="font-size: 12px; font-weight: 700">Пятница, 6 ноября</div>
+                          <div style="font-size: 7.5px; color: var(--muted)">
+                            День 1, Остановиться
+                          </div>
+                        </div>
+
+                        <div
+                          style="
+                            background: var(--surface);
+                            border: 1px solid var(--line);
+                            border-radius: 12px;
+                            padding: 7px;
+                            display: flex;
+                            gap: 8px;
+                          "
+                        >
+                          <img
+                            src="./assets/img/timelapse-preview.png"
+                            alt=""
+                            class="mp-tl-thumb"
+                            style="height: 68px"
+                            loading="lazy"
+                          />
+                          <div>
+                            <div style="font-size: 8px; color: var(--muted)">
+                              <strong style="font-size: 12px; color: var(--ink)">15</strong> мин по
+                              таймеру
+                            </div>
+                            <div
+                              style="
+                                font-size: 7.6px;
+                                line-height: 1.32;
+                                color: var(--ink);
+                                margin-top: 3px;
+                              "
+                            >
+                              После практики стало спокойнее. Плечи всё ещё напряжены — как их
+                              расслабить?
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mp-answer-box">
+                          <span style="font-size: 7.5px; font-weight: 600; color: var(--accent)">
+                            Ответ на отчёт
+                          </span>
+                          <span style="font-size: 7.8px; line-height: 1.35; color: var(--ink)">
+                            Опусти плечи на выдохе и задержи внимание на этом ощущении пару вдохов.
+                          </span>
+                        </div>
+
+                        <div
+                          style="
+                            height: 28px;
+                            border-radius: 999px;
+                            background: var(--surface);
+                            border: 1px solid var(--line);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 8.8px;
+                            font-weight: 600;
+                          "
+                        >
+                          Закрыть
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mp-home-ind" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="step-info">
+                <h3>4. Получаешь разбор</h3>
+                <p>Алексей лично отвечает тебе, а дни складываются в серию.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="habit-route">
+            <div class="habit-route__steps">
+              <span>7 дней старта</span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span>30 дней</span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span>90 дней</span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span>Ежедневный режим ∞</span>
+            </div>
+            <div class="habit-route__note">
+              Участие бесплатное — проект живёт за счёт основателя и добровольных донатов
+            </div>
+          </div>
+
+          <!-- Промежуточный баннер с живым переливающимся градиентом из приложения -->
+          <div class="cta-banner aurora-surface">
+            <div class="aurora-bg" aria-hidden="true">
+              <span class="aurora-blob aurora-blob--sage"></span>
+              <span class="aurora-blob aurora-blob--emerald"></span>
+              <span class="aurora-blob aurora-blob--teal"></span>
+              <span class="aurora-blob aurora-blob--warm"></span>
+            </div>
+            <div class="aurora-frost" aria-hidden="true"></div>
+
+            <div class="cta-banner__copy">
+              <h3>Попробуй прямо сейчас в своём мессенджере</h3>
+              <p>Ничего скачивать не нужно — выбери MAX или Telegram и открой первый день.</p>
+            </div>
+
+            <div class="cta-banner__btns">
+              <a
+                href="https://max.ru/id4345235794_1_bot?startapp=start"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--banner-primary"
+              >
+                Открыть в MAX
+              </a>
+              <a
+                href="https://t.me/nedumay_app_bot"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--banner-glass"
+              >
+                Открыть в Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           04 · ЛИЧНЫЙ РАЗБОР ОТ АЛЕКСЕЯ ЗОРИНА
+           ================================================================== -->
+      <section class="section" id="coach">
+        <div class="wrap coach-grid">
+          <div class="coach-copy">
+            <span class="badge-pill">Личная обратная связь, а не автоответчик</span>
+
+            <h2 class="section-title">Твою практику разбирает Алексей Зорин</h2>
+
+            <p>
+              Более 10 лет ежедневной практики медитации, ведущий ретритов «День тишины», писатель
+              и практик осознанности. В самом приложении Алексей медитирует каждый день наравне со
+              всеми и держит 1-е место в рейтинге.
+            </p>
+
+            <p class="is-muted">
+              Зачем в приложении таймлапс? Ты ставишь телефон напротив и снимаешь практику в
+              ускорении. Алексей смотрит видео, замечает зажимы в плечах, осанку и дыхание и
+              присылает тебе личный разбор.
+            </p>
+
+            <!-- 3 плашки строго одинаковой ширины с иконками из пака -->
+            <div class="coach-stats">
+              <div class="coach-stat-card">
+                <span class="coach-stat-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.7" />
+                    <path
+                      d="M12 9V13L14.5 14.5M9.5 2H14.5"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <strong>10+ лет</strong>
+                  <span>в практике тишины</span>
+                </div>
+              </div>
+
+              <div class="coach-stat-card">
+                <span class="coach-stat-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 13.4876 3.36093 14.891 4 16.1272L3 21L7.8728 20C9.10904 20.6391 10.5124 21 12 21Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="8.5" cy="12" r="1" fill="currentColor" />
+                    <circle cx="12" cy="12" r="1" fill="currentColor" />
+                    <circle cx="15.5" cy="12" r="1" fill="currentColor" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Личный ответ</strong>
+                  <span>на каждый твой отчёт</span>
+                </div>
+              </div>
+
+              <div class="coach-stat-card">
+                <span class="coach-stat-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12.5 2.5C12.5 2.5 17.5 6.3 17.5 12.2C17.5 15.8 14.9 18.8 11.6 19.4C12.4 18.4 12.8 17 12.5 15.6C12.1 13.8 10.6 12.7 10.6 12.7C10.6 12.7 10.4 15.1 9.1 16.1C8.3 16.7 7.4 16.8 6.8 16.6C6.4 15.5 6.3 14.3 6.5 13C7 10 9.4 7.7 9.4 7.7C9.4 7.7 9.3 9.5 10.4 10.2C11.4 8.2 12.5 5.4 12.5 2.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Практик</strong>
+                  <span>практикует сам каждый день</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="coach-card">
+            <div class="coach-header">
+              <img
+                src="./assets/img/alexey-zorin.webp"
+                alt="Алексей Зорин"
+                class="coach-avatar"
+                width="72"
+                height="72"
+              />
+              <div>
+                <h3>Алексей Зорин</h3>
+                <p>Автор и ведущий «Недумай», проверяет отчёты лично</p>
+              </div>
+            </div>
+
+            <div class="coach-bubble-user">
+              <span class="coach-tl-tag">▶ Таймлапс, 0:22 (15 мин практики)</span>
+              <p>
+                «К середине практики начала ныть спина и полезли мысли про работу, но досидел до
+                гонга.»
+              </p>
+            </div>
+
+            <div class="coach-bubble-reply">
+              <span class="coach-bubble-reply__label">
+                Ответ Алексея Зорина в приложение и в личку
+              </span>
+              <p>
+                «Посмотрел твой таймлапс: ты чуть заваливаешь корпус вперёд, отсюда напряжение в
+                пояснице. Завтра подложи подушку под таз и отпусти плечи на выдохе — сидеть станет
+                в разы спокойнее.»
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           05 · ЧТО ГОВОРЯТ УЧАСТНИКИ (Слайдер из 6 карточек с кнопками)
+           ================================================================== -->
+      <section class="section" id="reviews">
+        <div class="wrap">
+          <div class="reviews-head-row">
+            <div class="section-head">
+              <h2 class="section-title">Что говорят участники</h2>
+              <p class="section-sub">
+                Живые впечатления людей из нашего чата и отчётов после практики.
+              </p>
+            </div>
+
+            <div class="slider-controls">
+              <button
+                type="button"
+                class="slider-btn"
+                id="reviews-prev"
+                aria-label="Предыдущий отзыв"
+                disabled
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M19 12H5M5 12L11 6M5 12L11 18"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="slider-btn"
+                id="reviews-next"
+                aria-label="Следующий отзыв"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12H19M19 12L13 6M19 12L13 18"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-viewport" id="reviews-viewport">
+            <div class="reviews-track" id="reviews-track">
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «В стрессовой ситуации на работе появилась пауза в пару секунд: успеваю выдохнуть
+                  и ответить спокойно, а не вспылить на автомате.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-1.jpg" alt="Екатерина" loading="lazy" />
+                  <div>
+                    <strong>Екатерина</strong>
+                    <span>Серия 14 дней без пропусков</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «Получилось увидеть поток мыслей со стороны. Руки как будто отключились, в теле
+                  глубокое расслабление — после сигнала даже открывать глаза не хотелось.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-2.jpg" alt="Антон" loading="lazy" />
+                  <div>
+                    <strong>Антон</strong>
+                    <span>Практикует по 20 минут утром</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «Больше всего держит живой чат и личные ответы Алексея. Ты не один сидишь с
+                  таймером, а реально чувствуешь поддержку и перестаёшь бросать.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-3.jpg" alt="Оксана" loading="lazy" />
+                  <div>
+                    <strong>Оксана</strong>
+                    <span>Практикует каждый вечер</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «Раньше медитация казалась эзотерикой под колокольчики. Здесь просто тишина и
+                  чёткая инструкция — за две недели ушла фоновая тревога по утрам.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-4.jpg" alt="Дмитрий" loading="lazy" />
+                  <div>
+                    <strong>Дмитрий</strong>
+                    <span>Серия 21 день без пропусков</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «Таймлапс дисциплинирует лучше любого трекера: поставила телефон и уже не
+                  тянешься к уведомлениям. А разбор Алексея помог наконец расслабить спину.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-5.jpg" alt="Марина" loading="lazy" />
+                  <div>
+                    <strong>Марина</strong>
+                    <span>Практикует по 15 минут днём</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="review-card">
+                <p class="review-card__quote">
+                  «Перестал засыпать с телефоном в руках. Вечерние 15 минут тишины переключают
+                  голову после созвонов так, будто полноценно отдохнул пару часов.»
+                </p>
+                <div class="review-author">
+                  <img src="./assets/img/avatar-6.jpg" alt="Илья" loading="lazy" />
+                  <div>
+                    <strong>Илья</strong>
+                    <span>Серия 9 дней без пропусков</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slider-dots" id="reviews-dots" aria-label="Навигация по слайдам"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           06 · ЧАСТЫЕ ВОПРОСЫ (Интерактивный аккордеон + / ×)
+           ================================================================== -->
+      <section class="section" id="faq">
+        <div class="wrap faq-grid">
+          <div class="section-head">
+            <h2 class="section-title">Частые вопросы</h2>
+            <p class="section-sub">Коротко о том, как всё устроено на самом деле.</p>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span class="faq-question">Сколько стоит участие?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 3.2V12.8M3.2 8H12.8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">
+                    Бесплатно — без пробного периода, платных тарифов и привязки карты. Проект
+                    развивается за счёт основателя и добровольных донатов участников.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-question">Я никогда не медитировал. У меня получится?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 3.2V12.8M3.2 8H12.8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">
+                    Да. Садиться в позу лотоса или «выключать мысли» не нужно — подойдёт обычный
+                    стул и 5–15 минут тишины. В первые 7 дней приложение по шагам помогает спокойно
+                    втянуться.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-question">Зачем снимать практику на таймлапс?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 3.2V12.8M3.2 8H12.8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">
+                    Во-первых, пока телефон снимает, ты не хватаешься за него посреди практики.
+                    Во-вторых, Алексей смотрит видео в ускорении и подсказывает, как поправить
+                    осанку и дыхание. Видео видит только ведущий.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-question">Что будет, если я пропущу день?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 3.2V12.8M3.2 8H12.8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">
+                    Доступ останется, но твоя серия дней без пропусков обнулится. При двух
+                    пропусках подряд мы предложим сделать добровольный донат от 500 ₽ на развитие
+                    проекта — как честный договор с самим собой, чтобы не бросать привычку.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-question">Нужно ли скачивать отдельное приложение?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 3.2V12.8M3.2 8H12.8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">
+                    Нет. Всё работает прямо внутри MAX и Telegram — мессенджеров, которые уже стоят
+                    у тебя на телефоне.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           07 · ФИНАЛЬНЫЙ БАННЕР С ЖИВЫМ ПЕРЕЛИВОМ ГРАДИЕНТА + ПОДРОБНЫЙ ПОДВАЛ
+           ================================================================== -->
+      <section class="final-section">
+        <div class="wrap">
+          <div class="final-banner aurora-surface">
+            <div class="aurora-bg" aria-hidden="true">
+              <span class="aurora-blob aurora-blob--sage"></span>
+              <span class="aurora-blob aurora-blob--emerald"></span>
+              <span class="aurora-blob aurora-blob--teal"></span>
+              <span class="aurora-blob aurora-blob--warm"></span>
+            </div>
+            <div class="aurora-frost" aria-hidden="true"></div>
+
+            <h2>Начни с 5 минут сегодня</h2>
+            <p>Выбери удобный мессенджер и начни практику с первого дня.</p>
+
+            <div class="final-banner__btns">
+              <a
+                href="https://max.ru/id4345235794_1_bot?startapp=start"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--banner-primary"
+              >
+                Открыть в MAX
+              </a>
+              <a
+                href="https://t.me/nedumay_app_bot"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--banner-glass"
+              >
+                Открыть в Telegram
+              </a>
+            </div>
+          </div>
+
+          <footer class="site-footer">
+            <div class="footer-grid">
+              <div class="footer-brand">
+                <a href="#top" class="brand">
+                  <span class="brand-dot" aria-hidden="true"></span>
+                  <span>Недумай</span>
+                </a>
+                <p>
+                  Бесплатное мини-приложение для ежедневной практики тишины в MAX и Telegram — с
+                  таймером, таймлапсами и личной обратной связью от Алексея Зорина.
+                </p>
+                <span class="badge-pill">
+                  <span class="badge-pill__dot" aria-hidden="true"></span>
+                  <span>Открытый проект без платных подписок</span>
+                </span>
+              </div>
+
+              <div class="footer-col">
+                <h4>О проекте</h4>
+                <ul>
+                  <li><a href="#state">Зачем практиковать</a></li>
+                  <li><a href="#how">Как проходит практика</a></li>
+                  <li><a href="#coach">Разбор Алексея Зорина</a></li>
+                  <li><a href="#reviews">Отзывы участников</a></li>
+                  <li><a href="#faq">Частые вопросы</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Практика и чаты</h4>
+                <ul>
+                  <li>
+                    <a
+                      href="https://max.ru/id4345235794_1_bot?startapp=start"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Открыть приложение в MAX
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://t.me/nedumay_app_bot" target="_blank" rel="noopener">
+                      Открыть приложение в Telegram
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://max.ru/id4345235794_1_bot?startapp=start"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Общий чат участников в MAX
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#coach">Об авторе практики</a>
+                  </li>
+                  <li>
+                    <button type="button" class="link-btn" data-open-doc="support">
+                      Поддержать проект донатом
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="footer-col footer-col--docs">
+                <h4>Документы и связь</h4>
+                <ul>
+                  <li>
+                    <button type="button" class="link-btn" data-open-doc="privacy">
+                      Политика конфиденциальности
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="link-btn" data-open-doc="personal">
+                      Обработка персональных данных
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="link-btn" data-open-doc="terms">
+                      Соглашения участников
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="link-btn" data-open-doc="rules">
+                      Правила практики и чата
+                    </button>
+                  </li>
+                  <li>
+                    <a href="https://t.me/nedumay_app_bot" target="_blank" rel="noopener">
+                      Написать по вопросам проекта
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <div class="footer-meta">
+                <span>© 2026 «Недумай». Автор и ведущий практики — Алексей Зорин.</span>
+                <span>Проект развивается за счёт основателя и добровольной поддержки участников</span>
+              </div>
+              <p class="footer-disclaimer">
+                Практика тишины направлена на развитие внимания и навыков саморегуляции, не
+                является медицинской или психотерапевтической услугой и не заменяет консультацию
+                специалиста.
+              </p>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         МОДАЛЬНОЕ ОКНО ВЫБОРА МЕССЕНДЖЕРА («Попробовать бесплатно»)
+         ==================================================================== -->
+    <div class="modal-backdrop" id="messenger-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <h3>Выбери удобный мессенджер</h3>
+        <p>
+          Мини-приложение «Недумай» откроется сразу внутри мессенджера — ничего скачивать или
+          оплачивать не нужно.
+        </p>
+        <div class="modal-btns">
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--primary"
+          >
+            Открыть в MAX
+          </a>
+          <a
+            href="https://t.me/nedumay_app_bot"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--soft"
+          >
+            Открыть в Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         МОДАЛЬНОЕ ОКНО ДОКУМЕНТОВ И ПРАВИЛ ИЗ ПОДВАЛА
+         ==================================================================== -->
+    <div class="modal-backdrop" id="doc-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <h3 id="doc-modal-title">Документ</h3>
+        <div class="modal-doc-body" id="doc-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

@@ -98,7 +98,7 @@
     svg.innerHTML = buildTicksMarkup(0.5);
   });
 
-  let elapsedSec = 7 * 60 + 32; // 07:32
+  let elapsedSec = 9 * 60 + 12; // 09:12
   const goalSec = 15 * 60;
   let heroPaused = false;
 

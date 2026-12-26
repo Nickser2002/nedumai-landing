@@ -1,318 +1,196 @@
 /* ==========================================================================
-   «Недумай» — Интерактивная логика прототипа лендинга
+   «Недумай» — Интерактив первых 2 экранов лендинга
    ========================================================================== */
 
 (() => {
-  // 1. Стеклянная шапка при скролле + подсветка активного раздела
   const header = document.getElementById('site-header');
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href')?.slice(1);
-      const el = id ? document.getElementById(id) : null;
-      return el ? { link, el } : null;
-    })
-    .filter(Boolean);
-
-  const onScroll = () => {
-    if (header) {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
-    }
-    const probeY = window.scrollY + 180;
-    let activeItem = null;
-    for (const item of sections) {
-      if (item.el.offsetTop <= probeY) {
-        activeItem = item;
-      }
-    }
-    for (const item of sections) {
-      item.link.classList.toggle('is-active', item === activeItem);
-    }
+  const syncHeader = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 8);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  syncHeader();
 
-  // 2. Мобильное меню-шторка
-  const burgerBtn = document.getElementById('burger-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  const burgerPath = document.getElementById('burger-icon-path');
+  // Мягкое уведомление при переходе по пунктам шапки на превью первых 2 экранов
+  const toast = document.getElementById('preview-toast');
+  const toastText = document.getElementById('preview-toast-text');
+  let toastTimer = 0;
 
-  const setDrawer = (open) => {
-    if (!burgerBtn || !mobileDrawer) return;
-    mobileDrawer.classList.toggle('is-open', open);
-    mobileDrawer.setAttribute('aria-hidden', String(!open));
-    burgerBtn.setAttribute('aria-expanded', String(open));
-    if (burgerPath) {
-      burgerPath.setAttribute(
-        'd',
-        open ? 'M6 6L18 18M18 6L6 18' : 'M4 7H20M4 12H20M4 17H20',
-      );
-    }
-  };
-
-  burgerBtn?.addEventListener('click', () => {
-    const isOpen = mobileDrawer?.classList.contains('is-open');
-    setDrawer(!isOpen);
+  document.querySelectorAll('[data-section-preview]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const name = link.getAttribute('data-section-preview');
+      if (!toast || !toastText || !name) return;
+      toastText.textContent = `Раздел «${name}» — на следующем этапе после утверждения первых 2 экранов`;
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 3200);
+    });
   });
 
-  document.querySelectorAll('[data-close-drawer]').forEach((el) => {
-    el.addEventListener('click', () => setDrawer(false));
-  });
+  // Интерактивный экран мини-приложения «День 1 из 7 · Остановиться»
+  const dialEl = document.getElementById('miniapp-dial');
+  const dotsGroup = document.getElementById('dial-dots');
+  const arcPath = document.getElementById('dial-arc');
+  const minutesLabel = document.getElementById('dial-minutes');
+  const knobEl = document.getElementById('dial-knob');
+  const segButtons = Array.from(document.querySelectorAll('.seg-btn'));
+  const instructionBtn = document.getElementById('instruction-toggle');
+  const instructionDrawer = document.getElementById('instruction-drawer');
+  const startBtn = document.getElementById('miniapp-start-btn');
+  const stopBtn = document.getElementById('miniapp-stop-btn');
+  const timerOverlay = document.getElementById('miniapp-timer-overlay');
+  const timerOverlayClock = document.getElementById('timer-overlay-clock');
 
-  // 3. Отрисовка 60 засечек таймера (в Hero и в карточке Шага 2) + живой отсчёт в Hero
-  function buildTicksMarkup(progress, paused = false) {
-    const total = 60;
-    const filledCount = Math.round(Math.max(0, Math.min(1, progress)) * total);
-    const parts = [];
-    for (let i = 0; i < total; i += 1) {
-      const angle = (i / total) * 360;
-      const major = i % 5 === 0;
-      const innerR = major ? 85 : 88;
-      const outerR = 99;
-      const rad = ((angle - 90) * Math.PI) / 180;
-      const x1 = (110 + innerR * Math.cos(rad)).toFixed(2);
-      const y1 = (110 + innerR * Math.sin(rad)).toFixed(2);
-      const x2 = (110 + outerR * Math.cos(rad)).toFixed(2);
-      const y2 = (110 + outerR * Math.sin(rad)).toFixed(2);
-      const active = i < filledCount;
-      const stroke = active
-        ? paused
-          ? 'rgba(255,255,255,0.65)'
-          : 'rgba(255,255,255,0.95)'
-        : 'rgba(255,255,255,0.22)';
-      const width = major ? '2.4' : '1.6';
-      parts.push(
-        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" />`,
-      );
-    }
-    return parts.join('');
+  const CX = 107;
+  const CY = 107;
+  const RING_R = 80;
+  const DOTS_R = 59;
+  const CUSTOM_PRESETS = [35, 45, 10, 20];
+  let customIdx = 0;
+  let currentMinutes = 15;
+  let countdownId = 0;
+
+  function buildArcPath(deg) {
+    const clamped = Math.min(359.8, Math.max(6, deg));
+    const rad = (clamped * Math.PI) / 180;
+    const endX = CX + RING_R * Math.sin(rad);
+    const endY = CY - RING_R * Math.cos(rad);
+    const largeArc = clamped > 180 ? 1 : 0;
+    return `M ${CX} ${CY - RING_R} A ${RING_R} ${RING_R} 0 ${largeArc} 1 ${endX.toFixed(2)} ${endY.toFixed(2)}`;
   }
 
-  const heroRingSvg = document.getElementById('hero-ring-svg');
-  const heroClock = document.getElementById('hero-clock');
-  const heroPauseBtn = document.getElementById('hero-pause-btn');
-  const heroPauseIcon = document.getElementById('hero-pause-icon');
-  const heroPhone = document.getElementById('hero-phone');
+  function renderDial(minutes) {
+    currentMinutes = Math.min(60, Math.max(5, minutes));
+    const deg = (currentMinutes / 60) * 360;
+    const rad = (deg * Math.PI) / 180;
 
-  document.querySelectorAll('.mini-timer-ring').forEach((svg) => {
-    svg.innerHTML = buildTicksMarkup(0.5);
+    if (arcPath) {
+      arcPath.setAttribute('d', buildArcPath(deg));
+    }
+
+    if (minutesLabel) {
+      minutesLabel.textContent = String(currentMinutes);
+    }
+
+    if (dialEl) {
+      dialEl.setAttribute('aria-valuenow', String(currentMinutes));
+      const size = dialEl.clientWidth || 134;
+      const scale = size / 214;
+      const knobSize = 17;
+      const knobX = (CX + RING_R * Math.sin(rad)) * scale - knobSize / 2;
+      const knobY = (CY - RING_R * Math.cos(rad)) * scale - knobSize / 2;
+      if (knobEl) {
+        knobEl.style.left = `${knobX.toFixed(2)}px`;
+        knobEl.style.top = `${knobY.toFixed(2)}px`;
+      }
+    }
+
+    if (dotsGroup) {
+      const dots = [];
+      for (let i = 0; i < 12; i += 1) {
+        const mark = i * 5;
+        const a = (mark / 60) * Math.PI * 2;
+        const dx = (CX + DOTS_R * Math.sin(a)).toFixed(2);
+        const dy = (CY - DOTS_R * Math.cos(a)).toFixed(2);
+        const isQuarter = i % 3 === 0;
+        const isFilled = mark === 0 ? currentMinutes >= 5 : currentMinutes >= mark;
+        const baseR = isQuarter ? 2.5 : 1.8;
+        const r = isFilled ? (baseR * 1.12).toFixed(2) : String(baseR);
+        const fill = isFilled ? '#657D70' : '#303A35';
+        const opacity = isFilled ? '0.88' : '0.18';
+        dots.push(
+          `<circle cx="${dx}" cy="${dy}" r="${r}" fill="${fill}" fill-opacity="${opacity}" />`,
+        );
+      }
+      dotsGroup.innerHTML = dots.join('');
+    }
+  }
+
+  function setActiveSegment(targetValue) {
+    segButtons.forEach((btn) => {
+      const val = btn.getAttribute('data-minutes');
+      const isMatch =
+        val === String(targetValue) ||
+        (val === 'custom' && targetValue !== 15 && targetValue !== 25);
+      btn.classList.toggle('is-active', isMatch);
+    });
+  }
+
+  segButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-minutes');
+      if (val === 'custom') {
+        const nextMin = CUSTOM_PRESETS[customIdx % CUSTOM_PRESETS.length];
+        customIdx += 1;
+        renderDial(nextMin);
+        setActiveSegment(nextMin);
+        return;
+      }
+      const parsed = Number(val);
+      if (Number.isFinite(parsed)) {
+        renderDial(parsed);
+        setActiveSegment(parsed);
+      }
+    });
   });
 
-  let elapsedSec = 9 * 60 + 12; // 09:12
-  const goalSec = 15 * 60;
-  let heroPaused = false;
+  // Клик по круговому циферблату — выбор шага кратно 5 мин
+  dialEl?.addEventListener('click', (e) => {
+    const rect = dialEl.getBoundingClientRect();
+    const x = e.clientX - (rect.left + rect.width / 2);
+    const y = e.clientY - (rect.top + rect.height / 2);
+    let deg = (Math.atan2(x, -y) * 180) / Math.PI;
+    if (deg < 0) deg += 360;
+    const snapped = Math.min(60, Math.max(5, Math.round(((deg / 360) * 60) / 5) * 5));
+    renderDial(snapped);
+    setActiveSegment(snapped);
+  });
 
-  const formatClock = (sec) => {
+  dialEl?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = Math.min(60, currentMinutes + 5);
+      renderDial(next);
+      setActiveSegment(next);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = Math.max(5, currentMinutes - 5);
+      renderDial(next);
+      setActiveSegment(next);
+    }
+  });
+
+  instructionBtn?.addEventListener('click', () => {
+    if (!instructionDrawer) return;
+    const nextOpen = instructionDrawer.hidden;
+    instructionDrawer.hidden = !nextOpen;
+    instructionBtn.setAttribute('aria-expanded', String(nextOpen));
+  });
+
+  const formatTimer = (sec) => {
     const m = String(Math.floor(sec / 60)).padStart(2, '0');
     const s = String(sec % 60).padStart(2, '0');
     return `${m}:${s}`;
   };
 
-  const renderHeroTimer = () => {
-    if (heroRingSvg) {
-      heroRingSvg.innerHTML = buildTicksMarkup(elapsedSec / goalSec, heroPaused);
-    }
-    if (heroClock) {
-      heroClock.textContent = heroPaused
-        ? `${formatClock(elapsedSec)}, на паузе`
-        : `${formatClock(elapsedSec)}, цель 15 мин`;
-    }
-  };
-
-  renderHeroTimer();
-
-  setInterval(() => {
-    if (heroPaused) return;
-    elapsedSec = elapsedSec + 1 >= goalSec ? 7 * 60 + 15 : elapsedSec + 1;
-    renderHeroTimer();
-  }, 1000);
-
-  heroPauseBtn?.addEventListener('click', () => {
-    heroPaused = !heroPaused;
-    heroPhone?.classList.toggle('is-paused', heroPaused);
-    if (heroPauseIcon) {
-      heroPauseIcon.innerHTML = heroPaused
-        ? '<path d="M8.5 6.2L17.8 12L8.5 17.8V6.2Z" fill="currentColor" />'
-        : '<rect x="7" y="5.5" width="3.2" height="13" rx="1.6" fill="currentColor" /><rect x="13.8" y="5.5" width="3.2" height="13" rx="1.6" fill="currentColor" />';
-    }
-    renderHeroTimer();
+  startBtn?.addEventListener('click', () => {
+    if (!timerOverlay || !timerOverlayClock) return;
+    let remaining = currentMinutes * 60;
+    timerOverlayClock.textContent = formatTimer(remaining);
+    timerOverlay.hidden = false;
+    window.clearInterval(countdownId);
+    countdownId = window.setInterval(() => {
+      remaining = Math.max(0, remaining - 1);
+      timerOverlayClock.textContent = formatTimer(remaining);
+    }, 1000);
   });
 
-  // 4. Интерактивный слайдер отзывов (кнопки, точки, перетаскивание мышью и свайп)
-  const viewport = document.getElementById('reviews-viewport');
-  const track = document.getElementById('reviews-track');
-  const prevBtn = document.getElementById('reviews-prev');
-  const nextBtn = document.getElementById('reviews-next');
-  const dotsWrap = document.getElementById('reviews-dots');
-
-  if (viewport && track) {
-    const cards = Array.from(track.querySelectorAll('.review-card'));
-
-    const getStepWidth = () => {
-      if (cards.length < 2) return 384;
-      return cards[1].offsetLeft - cards[0].offsetLeft;
-    };
-
-    const getPageCount = () => {
-      const step = getStepWidth();
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      return Math.max(1, Math.round(maxScroll / step) + 1);
-    };
-
-    let dots = [];
-    const rebuildDots = () => {
-      if (!dotsWrap) return;
-      const count = getPageCount();
-      dotsWrap.innerHTML = '';
-      dots = [];
-      for (let i = 0; i < count; i += 1) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'slider-dot';
-        dot.setAttribute('aria-label', `Слайд ${i + 1}`);
-        dot.addEventListener('click', () => {
-          viewport.scrollTo({ left: i * getStepWidth(), behavior: 'smooth' });
-        });
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      }
-      syncSliderState();
-    };
-
-    const syncSliderState = () => {
-      const step = getStepWidth();
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      const current = viewport.scrollLeft;
-      if (prevBtn) prevBtn.disabled = current <= 8;
-      if (nextBtn) nextBtn.disabled = current >= maxScroll - 8;
-
-      const idx = Math.min(dots.length - 1, Math.max(0, Math.round(current / step)));
-      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
-    };
-
-    prevBtn?.addEventListener('click', () => {
-      viewport.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
-    });
-
-    nextBtn?.addEventListener('click', () => {
-      viewport.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
-    });
-
-    viewport.addEventListener('scroll', syncSliderState, { passive: true });
-    window.addEventListener('resize', rebuildDots);
-    rebuildDots();
-  }
-
-  // 5. Аккордеон Частых вопросов (+ вращается в ×)
-  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector('.faq-trigger');
-    trigger?.addEventListener('click', () => {
-      const willOpen = !item.classList.contains('is-open');
-      // Закрываем остальные для аккуратности или позволяем переключать плавно
-      faqItems.forEach((other) => {
-        if (other !== item) {
-          other.classList.remove('is-open');
-          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
-        }
-      });
-      item.classList.toggle('is-open', willOpen);
-      trigger.setAttribute('aria-expanded', String(willOpen));
-    });
+  stopBtn?.addEventListener('click', () => {
+    window.clearInterval(countdownId);
+    if (timerOverlay) timerOverlay.hidden = true;
   });
 
-  // 6. Модальные окна («Попробовать бесплатно» + Документы из подвала)
-  const messengerModal = document.getElementById('messenger-modal');
-  const docModal = document.getElementById('doc-modal');
-  const docTitle = document.getElementById('doc-modal-title');
-  const docBody = document.getElementById('doc-modal-body');
-
-  const DOCS = {
-    privacy: {
-      title: 'Политика конфиденциальности',
-      paragraphs: [
-        'Мы храним твоё имя и идентификатор в мессенджере, тексты отчётов и временные видео практик, чтобы ведущий мог давать личную обратную связь.',
-        'Видео хранится временно (до 14 суток с момента загрузки), после чего автоматически удаляется с сервера. Тексты отчётов хранятся, пока ты пользуешься приложением или пока не попросишь удалить данные.',
-        'Добровольные взносы проходят по внешней ссылке — платёжные данные внутри приложения не собираются.',
-      ],
-    },
-    personal: {
-      title: 'Обработка персональных данных',
-      paragraphs: [
-        'Запуская мини-приложение в MAX или Telegram, участник даёт согласие на обработку базовых данных профиля мессенджера (имя, ID, аватар) исключительно для учёта личного прогресса, рейтинга и обратной связи от ведущего.',
-        'По запросу участника профиль и история отчётов полностью обезличиваются или удаляются в соответствии с 152-ФЗ.',
-      ],
-    },
-    terms: {
-      title: 'Соглашения участников',
-      paragraphs: [
-        '1. Практикуем каждый день минимум от 5 минут в полной тишине — без музыки, подкастов и голоса диктора.',
-        '2. После практики оставляем короткий честный отчёт о своём состоянии и по желанию прикрепляем таймлапс для разбора.',
-        '3. Относимся бережно к себе и другим участникам в общем чате.',
-      ],
-    },
-    rules: {
-      title: 'Правила практики и чата',
-      paragraphs: [
-        'Вся практика, таймер, серия дней и отчёты ведутся внутри мини-приложения «Недумай» — дублировать минуты вручную в чат не нужно.',
-        'В общем чате можно делиться живыми наблюдениями, задавать вопросы Алексею и поддерживать других участников.',
-      ],
-    },
-    support: {
-      title: 'Добровольная поддержка проекта',
-      paragraphs: [
-        '«Недумай» — открытый проект без платных курсов и подписок. Он живёт и развивается за счёт основателя и добровольной поддержки участников: все взносы идут на серверы, разработку и развитие приложения.',
-        'Ссылка на добровольный донат доступна прямо внутри мини-приложения в MAX и Telegram.',
-      ],
-    },
-  };
-
-  const openModal = (modal) => {
-    if (!modal) return;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-  };
-
-  const closeAllModals = () => {
-    [messengerModal, docModal].forEach((m) => {
-      if (!m) return;
-      m.classList.remove('is-open');
-      m.setAttribute('aria-hidden', 'true');
-    });
-  };
-
-  document.querySelectorAll('[data-open-messenger-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setDrawer(false);
-      openModal(messengerModal);
-    });
-  });
-
-  document.querySelectorAll('[data-open-doc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-open-doc');
-      const doc = key ? DOCS[key] : null;
-      if (!doc || !docTitle || !docBody) return;
-      docTitle.textContent = doc.title;
-      docBody.innerHTML = doc.paragraphs.map((p) => `<p>${p}</p>`).join('');
-      openModal(docModal);
-    });
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', closeAllModals);
-  });
-
-  [messengerModal, docModal].forEach((modal) => {
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) closeAllModals();
-    });
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeAllModals();
-      setDrawer(false);
-    }
-  });
+  renderDial(15);
+  window.addEventListener('resize', () => renderDial(currentMinutes));
 })();

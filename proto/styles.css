@@ -112,7 +112,6 @@ button {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   pointer-events: auto;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .header-desktop__inner {
@@ -128,7 +127,7 @@ button {
   line-height: 20px;
   color: var(--text-on-dark);
   white-space: nowrap;
-  transition: color 0.3s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .brand-desktop:hover {
@@ -153,7 +152,7 @@ button {
   position: relative;
   display: inline-block;
   padding-bottom: 2px;
-  transition: color 0.3s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .nav-desktop__link::after {
@@ -213,16 +212,6 @@ button {
 .btn-header-max:active {
   background: var(--accent-active);
   transform: translateY(1px);
-}
-
-/* При прокрутке целиком на светлый блок сохраняем читаемость текста шапки */
-.site-header.is-over-light .header-desktop {
-  background: rgba(246, 244, 239, 0.68);
-}
-
-.site-header.is-over-light .brand-desktop,
-.site-header.is-over-light .nav-desktop {
-  color: var(--text-primary);
 }
 
 .header-mobile {
@@ -778,145 +767,6 @@ button {
 }
 
 /* ==========================================================================
-   МОДАЛЬНОЕ ОКНО И ПОДСКАЗКА
-   ========================================================================== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(24, 32, 28, 0.56);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.24s ease;
-}
-
-.modal-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-divider);
-  box-shadow: 0 24px 48px -12px rgba(24, 32, 28, 0.3);
-  transform: translateY(8px) scale(0.98);
-  transition: transform 0.24s var(--ease-out);
-}
-
-.modal-backdrop.is-open .modal-card {
-  transform: translateY(0) scale(1);
-}
-
-.modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--bg-page);
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease;
-}
-
-.modal-close:hover {
-  background: var(--accent-soft);
-}
-
-.modal-card h3 {
-  margin: 0 36px 10px 0;
-  font-weight: 600;
-  font-size: 22px;
-  line-height: 28px;
-  color: var(--text-primary);
-}
-
-.modal-card p {
-  margin: 0 0 22px;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--text-secondary);
-}
-
-.modal-btns {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.modal-btn {
-  height: 48px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 15px;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
-}
-
-.modal-btn--primary {
-  background: var(--accent-primary);
-  color: var(--text-on-dark);
-}
-
-.modal-btn--primary:hover {
-  background: var(--accent-hover);
-}
-
-.modal-btn--soft {
-  background: var(--accent-soft);
-  color: var(--text-primary);
-}
-
-.modal-btn--soft:hover {
-  background: #d7e2d7;
-}
-
-.proto-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 180;
-  transform: translate(-50%, 16px);
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: rgba(32, 39, 35, 0.92);
-  color: var(--text-on-dark);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-  opacity: 0;
-  pointer-events: none;
-  max-width: calc(100vw - 32px);
-  text-align: center;
-  transition: opacity 0.24s ease, transform 0.24s var(--ease-out);
-}
-
-.proto-toast.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* ==========================================================================
    ПЛАВНАЯ АДАПТАЦИЯ ПРОМЕЖУТОЧНЫХ ШИРИН (768px — 1439px)
    При 1440px и выше — 100% 1:1 по макету Figma
    ========================================================================== */
@@ -1433,10 +1283,7 @@ button {
   .btn-header-max,
   .btn-header-max img,
   .btn-hero-primary,
-  .btn-hero-mobile,
-  .modal-backdrop,
-  .modal-card,
-  .proto-toast {
+  .btn-hero-mobile {
     transition: none;
   }
 

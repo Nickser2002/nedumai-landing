@@ -26,9 +26,9 @@
           <a href="#hero" class="brand-desktop" aria-label="Недумай — в начало">Недумай</a>
 
           <nav class="nav-desktop" aria-label="Основная навигация">
-            <a href="#fit" class="nav-desktop__link" data-proto-section="Как проходит">Как проходит</a>
-            <a href="#fit" class="nav-desktop__link" data-proto-section="О ведущем">О ведущем</a>
-            <a href="#fit" class="nav-desktop__link" data-proto-section="Вопросы">Вопросы</a>
+            <a href="#how" class="nav-desktop__link">Как проходит</a>
+            <a href="#coach" class="nav-desktop__link">О ведущем</a>
+            <a href="#faq" class="nav-desktop__link">Вопросы</a>
           </nav>
 
           <a
@@ -130,9 +130,14 @@
               ведущего.
             </p>
 
-            <button type="button" class="btn-hero-primary" data-open-messenger-modal>
+            <a
+              href="https://max.ru/id4345235794_1_bot?startapp=start"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-hero-primary"
+            >
               Попробовать бесплатно
-            </button>
+            </a>
           </div>
 
           <!-- Карусель трёх телефонов справа -->
@@ -220,10 +225,15 @@
         </div>
 
         <div class="hero-mobile__cta-group">
-          <button type="button" class="btn-hero-mobile" data-open-messenger-modal>
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-hero-mobile"
+          >
             <span>Попробовать бесплатно*</span>
             <span class="btn-hero-mobile__pill">в MAX</span>
-          </button>
+          </a>
           <p class="hero-mobile__footnote">
             * Проект существует на средства основателя и добровольную поддержку участников.
             Платных продуктов и услуг нет.
@@ -387,55 +397,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Модальное окно выбора мессенджера для CTA-кнопок -->
-    <div
-      class="modal-backdrop"
-      id="messenger-modal"
-      aria-hidden="true"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-    >
-      <div class="modal-card">
-        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-        <h3 id="modal-title">Выбери удобный мессенджер</h3>
-        <p>
-          Мини-приложение «Недумай» откроется сразу внутри мессенджера — ничего скачивать или
-          оплачивать не нужно.
-        </p>
-        <div class="modal-btns">
-          <a
-            href="https://max.ru/id4345235794_1_bot?startapp=start"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="modal-btn modal-btn--primary"
-          >
-            Открыть в MAX
-          </a>
-          <a
-            href="https://t.me/nedumay_app_bot"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="modal-btn modal-btn--soft"
-          >
-            Открыть в Telegram
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Деликатная подсказка при клике на разделы навигации вне текущего прототипа -->
-    <div class="proto-toast" id="proto-toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
     <script src="./script.js" defer></script>
   </body>

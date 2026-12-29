@@ -3,34 +3,13 @@
    - Карусель трёх телефонов (зацикленная, смена каждые 3.5 с)
    - Выплывающий слева монах при попадании блока 02 в зону видимости
    - Лёгкий 3D-наклон и выделение карточек блока 02
-   - Модальное окно выбора мессенджера и адаптация шапки при скролле
    ========================================================================== */
 
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Липкая шапка: адаптация контраста при полном скролле на светлый блок
-     ------------------------------------------------------------------------ */
-  const header = document.getElementById('site-header');
-  const fitSection = document.getElementById('fit');
-
-  const updateHeaderTheme = () => {
-    if (!header || !fitSection) return;
-    if (window.innerWidth <= 767) {
-      header.classList.remove('is-over-light');
-      return;
-    }
-    const rect = fitSection.getBoundingClientRect();
-    header.classList.toggle('is-over-light', rect.top <= 48);
-  };
-
-  window.addEventListener('scroll', updateHeaderTheme, { passive: true });
-  window.addEventListener('resize', updateHeaderTheme);
-  updateHeaderTheme();
-
-  /* ------------------------------------------------------------------------
-     2. Карусель трёх телефонов:
+     1. Карусель трёх телефонов:
         левый -> центр -> правый -> уходит и появляется слева
      ------------------------------------------------------------------------ */
   const carousel = document.getElementById('phones-carousel');
@@ -109,8 +88,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Монах с котиком: один раз плавно выплывает слева при появлении блока 02
+     2. Монах с котиком: один раз плавно выплывает слева при появлении блока 02
      ------------------------------------------------------------------------ */
+  const fitSection = document.getElementById('fit');
   const monkWrap = document.getElementById('fit-monk');
   if (monkWrap && fitSection) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -132,7 +112,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Карточки блока «Что из этого про тебя?»: лёгкий 3D-наклон и выбор
+     3. Карточки блока «Что из этого про тебя?»: лёгкий 3D-наклон и выбор
      ------------------------------------------------------------------------ */
   const cards = document.querySelectorAll('.fit-card');
   cards.forEach((card) => {
@@ -164,74 +144,5 @@
         card.style.removeProperty('--ry');
       });
     }
-  });
-
-  /* ------------------------------------------------------------------------
-     5. Модальное окно выбора мессенджера и подсказка для разделов навигации
-     ------------------------------------------------------------------------ */
-  const modal = document.getElementById('messenger-modal');
-  const openModalBtns = document.querySelectorAll('[data-open-messenger-modal]');
-  const closeModalBtns = document.querySelectorAll('[data-close-modal]');
-  let lastFocusedEl = null;
-
-  const openModal = () => {
-    if (!modal) return;
-    lastFocusedEl = document.activeElement;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    const closeBtn = modal.querySelector('.modal-close');
-    if (closeBtn instanceof HTMLElement) {
-      closeBtn.focus();
-    }
-  };
-
-  const closeModal = () => {
-    if (!modal || !modal.classList.contains('is-open')) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    if (lastFocusedEl instanceof HTMLElement) {
-      lastFocusedEl.focus();
-    }
-  };
-
-  openModalBtns.forEach((btn) => {
-    btn.addEventListener('click', openModal);
-  });
-
-  closeModalBtns.forEach((btn) => {
-    btn.addEventListener('click', closeModal);
-  });
-
-  if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) {
-        closeModal();
-      }
-    });
-  }
-
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeModal();
-    }
-  });
-
-  const toast = document.getElementById('proto-toast');
-  let toastTimer = null;
-
-  document.querySelectorAll('[data-proto-section]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      if (!toast) return;
-      const sectionName = link.getAttribute('data-proto-section') || '';
-      toast.textContent = `Раздел «${sectionName}» не входит в прототип двух первых экранов`;
-      toast.setAttribute('aria-hidden', 'false');
-      toast.classList.add('is-visible');
-      if (toastTimer) window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => {
-        toast.classList.remove('is-visible');
-        toast.setAttribute('aria-hidden', 'true');
-      }, 2800);
-    });
   });
 })();

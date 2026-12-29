@@ -58,12 +58,13 @@
 
       header.classList.toggle('is-hidden', isHeaderHidden);
 
-      // Над светлым блоком логотип и пункты меню становятся тёмными (#303a35)
+      // Над светлым блоком логотип и пункты меню становятся тёмными (#303a35);
+      // переключаем чуть выше верхней границы текста (29px), чтобы при скролле через границу не было «тёмное на тёмном»
       if (isMobile || !fitSection) {
         header.classList.remove('is-over-light');
       } else {
         const fitRect = fitSection.getBoundingClientRect();
-        header.classList.toggle('is-over-light', fitRect.top <= headerHeight * 0.5);
+        header.classList.toggle('is-over-light', fitRect.top <= 24);
       }
 
       // Скрываем верхнюю часть телефонов под шапкой (79px), оставляя фон и аврору

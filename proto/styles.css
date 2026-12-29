@@ -135,7 +135,7 @@ button {
   line-height: 20px;
   color: var(--text-on-dark);
   white-space: nowrap;
-  transition: color 0.3s ease, opacity 0.2s ease;
+  transition: color 0.16s ease, opacity 0.2s ease;
 }
 
 .brand-desktop:hover {
@@ -154,14 +154,14 @@ button {
   line-height: 20px;
   color: var(--text-on-dark);
   white-space: nowrap;
-  transition: color 0.3s ease;
+  transition: color 0.16s ease;
 }
 
 .nav-desktop__link {
   position: relative;
   display: inline-block;
   padding-bottom: 2px;
-  transition: color 0.3s ease, opacity 0.2s ease;
+  transition: color 0.16s ease, opacity 0.2s ease;
 }
 
 .nav-desktop__link::after {
@@ -191,7 +191,7 @@ button {
   height: 40px;
   padding: 10px 18px 10px 20px;
   border-radius: 999px;
-  background: var(--accent-primary);
+  background: #53685c;
   color: var(--text-on-dark);
   display: inline-flex;
   align-items: center;
@@ -210,7 +210,7 @@ button {
 }
 
 .btn-header-max:hover {
-  background: var(--accent-hover);
+  background: var(--accent-active);
   box-shadow: 0 6px 14px rgba(24, 32, 28, 0.22);
 }
 
@@ -219,7 +219,7 @@ button {
 }
 
 .btn-header-max:active {
-  background: var(--accent-active);
+  background: #3d4e45;
   transform: translateY(1px);
 }
 
@@ -654,7 +654,8 @@ button {
 
 .hero-desktop__lead {
   margin: calc(-1 * clamp(12px, calc(20 * 100vw / 1440), 24px)) 0 0;
-  width: min(clamp(380px, calc(446 * 100vw / 1440), 580px), 100%);
+  width: 100%;
+  max-width: clamp(380px, calc(490 * 100vw / 1440), 580px);
   font-weight: 400;
   font-size: clamp(16px, calc(18 * 100vw / 1440), 21px);
   line-height: 1.5556;

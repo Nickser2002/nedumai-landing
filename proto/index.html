@@ -18,11 +18,11 @@
   </head>
   <body>
     <!-- ====================================================================
-         ШАПКА САЙТА (Desktop: 1440x79 стекло; Mobile: 366x50 стеклянная пилюля)
+         ШАПКА САЙТА (Desktop: резиновая на 100% ширины x 79; Mobile: 366x50 стеклянная пилюля)
          ==================================================================== -->
     <header class="site-header" id="site-header">
       <div class="header-desktop">
-        <div class="canvas-1440 header-desktop__inner">
+        <div class="canvas-fluid header-desktop__inner">
           <a href="#hero" class="brand-desktop" aria-label="Недумай — в начало">Недумай</a>
 
           <nav class="nav-desktop" aria-label="Основная навигация">
@@ -88,15 +88,17 @@
       <section class="hero-desktop" aria-label="Первый экран">
         <!-- Переливающиеся пятна авроры из nedumay-miniapp, ограниченные первым экраном -->
         <div class="timer-aurora timer-orbit" aria-hidden="true">
-          <span class="timer-blob timer-blob--sage"></span>
-          <span class="timer-blob timer-blob--emerald"></span>
-          <span class="timer-blob timer-blob--teal"></span>
-          <span class="timer-blob timer-blob--warm"></span>
+          <span class="timer-blob timer-blob--left"></span>
+          <span class="timer-blob timer-blob--top"></span>
+          <span class="timer-blob timer-blob--center"></span>
+          <span class="timer-blob timer-blob--right"></span>
+          <span class="timer-blob timer-blob--top-right"></span>
+          <span class="timer-blob timer-blob--bottom-left"></span>
         </div>
         <div class="timer-frost" aria-hidden="true"></div>
 
-        <div class="canvas-1440 hero-desktop__canvas">
-          <!-- Тонкая вертикальная линия сетки из макета Figma (x = 604) -->
+        <div class="canvas-fluid hero-desktop__canvas">
+          <!-- Тонкая вертикальная линия сетки из макета Figma (x = 604 на 1440px, ≈41.94% ширины) -->
           <div class="hero-desktop__grid-line" aria-hidden="true"></div>
 
           <p class="hero-desktop__footnote">
@@ -307,7 +309,7 @@
            02 - БЛОК «ЧТО ИЗ ЭТОГО ПРО ТЕБЯ?»
            ================================================================== -->
       <section class="fit-section" id="fit" aria-labelledby="fit-title">
-        <div class="canvas-1440 fit-section__canvas">
+        <div class="canvas-fluid fit-section__canvas">
           <!-- Иллюстрация монаха с котиком v3 (выплывает слева при появлении блока) -->
           <div class="fit-monk-wrap" id="fit-monk">
             <picture>

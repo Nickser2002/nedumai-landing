@@ -36,6 +36,8 @@
   --text-footnote: #dee3dd;
   --border-divider: #dee3dd;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --edge: clamp(24px, calc(50 * 100vw / 1440), 80px);
+  --split: calc(604 * 100% / 1440);
 }
 
 *,
@@ -86,11 +88,10 @@ button {
   padding: 0;
 }
 
-.canvas-1440 {
+.canvas-fluid {
   position: relative;
-  width: 1440px;
-  max-width: 100%;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -120,7 +121,7 @@ button {
 
 .brand-desktop {
   position: absolute;
-  left: 50px;
+  left: var(--edge);
   top: 29px;
   font-weight: 600;
   font-size: 14px;
@@ -136,11 +137,11 @@ button {
 
 .nav-desktop {
   position: absolute;
-  left: 654px;
+  left: calc(var(--split) + var(--edge));
   top: 29px;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: clamp(20px, 2.5vw, 44px);
   font-weight: 500;
   font-size: 14px;
   line-height: 20px;
@@ -176,7 +177,7 @@ button {
 
 .btn-header-max {
   position: absolute;
-  left: 1227px;
+  right: var(--edge);
   top: 19px;
   width: 164px;
   height: 40px;
@@ -219,19 +220,19 @@ button {
 }
 
 /* ==========================================================================
-   ПЕРВЫЙ ЭКРАН (Desktop 1440)
+   ПЕРВЫЙ ЭКРАН (Desktop резиновый, эталон 1440x900)
    ========================================================================== */
 .hero-desktop {
   position: relative;
   width: 100%;
-  height: 900px;
+  height: clamp(780px, calc(900 * 100vw / 1440), 980px);
   background: var(--bg-hero-dark);
   overflow: hidden;
 }
 
 /* --------------------------------------------------------------------------
    Аврора из Nickser2002/nedumay-miniapp (global.css, строки 121-250),
-   ограниченная первым экраном (position: absolute вместо fixed)
+   адаптированная под первый экран (6 пятен по светлым зонам макета 1176:28995)
    -------------------------------------------------------------------------- */
 .timer-aurora {
   position: absolute;
@@ -244,13 +245,12 @@ button {
   background: var(--bg-hero-dark);
 }
 
+/* Размеры и отступы центрирования в % ширины контейнера (margin-top в % также
+   считается от ширины родителя), чтобы пятна сохраняли форму при резиновой вёрстке */
 .timer-blob {
   position: absolute;
-  width: 260%;
-  height: 170%;
-  left: 50%;
-  top: 50%;
-  margin: -85% 0 0 -130%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   will-change: transform;
   animation-timing-function: ease-in-out;
@@ -258,48 +258,106 @@ button {
   animation-direction: alternate;
 }
 
-.timer-blob--sage {
+/* 1. Слева, частично за краем (Figma 1176:29157: x=-344, y=98, 476x476) */
+.timer-blob--left {
+  width: 52%;
+  left: -7.36%;
+  top: 37.33%;
+  margin: -26% 0 0 -26%;
   background: radial-gradient(
     closest-side,
-    rgba(118, 146, 129, 0.44),
-    rgba(92, 116, 102, 0.19) 45%,
+    rgba(118, 146, 129, 0.42),
+    rgba(92, 116, 102, 0.18) 45%,
     rgba(80, 102, 90, 0) 70%
   );
-  animation-name: aurora-a;
-  animation-duration: 17s;
+  animation-name: aurora-left;
+  animation-duration: 19s;
+  animation-delay: -4s;
 }
 
-.timer-blob--emerald {
+/* 2. Сверху у центра-слева, под стеклянной шапкой (Figma 1176:29147: x=325, y=-114, 248x248) */
+.timer-blob--top {
+  width: 34%;
+  left: 31.18%;
+  top: 1.11%;
+  margin: -17% 0 0 -17%;
   background: radial-gradient(
     closest-side,
-    rgba(78, 108, 92, 0.48),
-    rgba(58, 84, 70, 0.21) 45%,
-    rgba(42, 64, 53, 0) 70%
+    rgba(126, 150, 134, 0.38),
+    rgba(96, 120, 105, 0.16) 45%,
+    rgba(80, 102, 90, 0) 70%
   );
-  animation-name: aurora-b;
-  animation-duration: 21s;
+  animation-name: aurora-top;
+  animation-duration: 23s;
+  animation-delay: -9s;
 }
 
-.timer-blob--teal {
+/* 3. Центр, за вертикальным разделителем (Figma 1176:28890: x=573, y=294, 272x272) */
+.timer-blob--center {
+  width: 36%;
+  left: 49.24%;
+  top: 47.78%;
+  margin: -18% 0 0 -18%;
   background: radial-gradient(
     closest-side,
-    rgba(74, 104, 108, 0.24),
-    rgba(56, 82, 86, 0.1) 45%,
+    rgba(86, 120, 118, 0.38),
+    rgba(62, 92, 90, 0.16) 45%,
     rgba(42, 64, 68, 0) 70%
   );
-  animation-name: aurora-c;
-  animation-duration: 25s;
+  animation-name: aurora-center;
+  animation-duration: 27s;
+  animation-delay: -13s;
 }
 
-.timer-blob--warm {
+/* 4. Справа, за телефонами (Figma 1176:29146: x=1003, y=258, 624x622) */
+.timer-blob--right {
+  width: 58%;
+  left: 91.32%;
+  top: 63.22%;
+  margin: -29% 0 0 -29%;
   background: radial-gradient(
     closest-side,
-    rgba(154, 146, 124, 0.16),
-    rgba(130, 122, 102, 0.06) 45%,
+    rgba(90, 124, 104, 0.44),
+    rgba(66, 94, 78, 0.19) 45%,
+    rgba(42, 64, 53, 0) 70%
+  );
+  animation-name: aurora-right;
+  animation-duration: 31s;
+  animation-delay: -17s;
+}
+
+/* 5. Дополнительное небольшое пятно сверху справа для живости */
+.timer-blob--top-right {
+  width: 26%;
+  left: 76%;
+  top: 14%;
+  margin: -13% 0 0 -13%;
+  background: radial-gradient(
+    closest-side,
+    rgba(154, 146, 124, 0.24),
+    rgba(130, 122, 102, 0.09) 45%,
     rgba(110, 102, 86, 0) 70%
   );
-  animation-name: aurora-d;
-  animation-duration: 29s;
+  animation-name: aurora-top-right;
+  animation-duration: 17s;
+  animation-delay: -7s;
+}
+
+/* 6. Дополнительное небольшое пятно снизу слева для живости */
+.timer-blob--bottom-left {
+  width: 28%;
+  left: 23%;
+  top: 82%;
+  margin: -14% 0 0 -14%;
+  background: radial-gradient(
+    closest-side,
+    rgba(84, 116, 102, 0.34),
+    rgba(60, 88, 76, 0.14) 45%,
+    rgba(42, 64, 56, 0) 70%
+  );
+  animation-name: aurora-bottom-left;
+  animation-duration: 34s;
+  animation-delay: -21s;
 }
 
 .timer-frost {
@@ -311,108 +369,151 @@ button {
     rgba(16, 22, 19, 0.2);
 }
 
-@keyframes aurora-a {
+@keyframes aurora-left {
   0% {
-    transform: translate3d(-28%, -30%, 0) scale(0.9) rotate(0deg);
+    transform: translate3d(-4%, -8%, 0) scale(0.94);
+    opacity: 0.84;
   }
   50% {
-    transform: translate3d(18%, -6%, 0) scale(1.08) rotate(40deg);
+    transform: translate3d(22%, 10%, 0) scale(1.08);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(-6%, 24%, 0) scale(0.96) rotate(80deg);
+    transform: translate3d(8%, -14%, 0) scale(0.98);
+    opacity: 0.88;
   }
 }
 
-@keyframes aurora-b {
+@keyframes aurora-top {
   0% {
-    transform: translate3d(26%, 30%, 0) scale(1) rotate(0deg);
+    transform: translate3d(-22%, 6%, 0) scale(0.92);
+    opacity: 0.82;
   }
   50% {
-    transform: translate3d(-20%, 6%, 0) scale(0.9) rotate(-35deg);
+    transform: translate3d(18%, 22%, 0) scale(1.1);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(10%, -26%, 0) scale(1.1) rotate(-70deg);
+    transform: translate3d(6%, -4%, 0) scale(0.96);
+    opacity: 0.86;
   }
 }
 
-@keyframes aurora-c {
+@keyframes aurora-center {
   0% {
-    transform: translate3d(-30%, 28%, 0) scale(0.8);
+    transform: translate3d(-20%, 16%, 0) scale(0.9);
+    opacity: 0.8;
   }
   50% {
-    transform: translate3d(4%, -24%, 0) scale(1);
+    transform: translate3d(18%, -18%, 0) scale(1.1);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(30%, 10%, 0) scale(0.86);
+    transform: translate3d(10%, 20%, 0) scale(0.95);
+    opacity: 0.85;
   }
 }
 
-@keyframes aurora-d {
+@keyframes aurora-right {
   0% {
-    transform: translate3d(30%, -34%, 0) scale(0.7);
+    transform: translate3d(-18%, -14%, 0) scale(0.92);
+    opacity: 0.84;
   }
   50% {
-    transform: translate3d(-10%, 30%, 0) scale(0.9);
+    transform: translate3d(4%, 14%, 0) scale(1.06);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(-30%, -10%, 0) scale(0.75);
+    transform: translate3d(-22%, 8%, 0) scale(0.96);
+    opacity: 0.88;
+  }
+}
+
+@keyframes aurora-top-right {
+  0% {
+    transform: translate3d(22%, -14%, 0) scale(0.9);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(-24%, 20%, 0) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(14%, 24%, 0) scale(0.96);
+    opacity: 0.84;
+  }
+}
+
+@keyframes aurora-bottom-left {
+  0% {
+    transform: translate3d(-22%, 10%, 0) scale(0.92);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(26%, -20%, 0) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-6%, -24%, 0) scale(0.96);
+    opacity: 0.86;
   }
 }
 
 .hero-desktop__canvas {
-  height: 900px;
+  height: 100%;
   z-index: 2;
 }
 
 .hero-desktop__grid-line {
   position: absolute;
-  left: 604px;
+  left: var(--split);
   top: 0;
   width: 1px;
-  height: 900px;
+  height: 100%;
   background: rgba(255, 255, 255, 0.1);
   pointer-events: none;
 }
 
 .hero-desktop__footnote {
   position: absolute;
-  left: 50px;
-  top: 130px;
-  width: 428px;
+  left: var(--edge);
+  top: clamp(108px, calc(130 * 100vw / 1440), 144px);
+  width: min(clamp(360px, calc(428 * 100vw / 1440), 540px), calc(var(--split) - var(--edge) - 24px));
   margin: 0;
   font-weight: 400;
-  font-size: 12px;
-  line-height: 19px;
+  font-size: clamp(11.5px, calc(12 * 100vw / 1440), 13.5px);
+  line-height: 1.5833;
   color: var(--text-footnote);
 }
 
 .hero-desktop__content {
   position: absolute;
-  left: 50px;
-  bottom: 50px;
-  width: 523px;
+  left: var(--edge);
+  bottom: var(--edge);
+  width: calc(var(--split) - var(--edge) - clamp(16px, calc(31 * 100vw / 1440), 44px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 50px;
+  gap: clamp(32px, calc(50 * 100vw / 1440), 58px);
 }
 
 .hero-desktop__head {
-  width: 584px;
+  width: clamp(420px, calc(584 * 100vw / 1440), 720px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 30px;
+  gap: clamp(22px, calc(30 * 100vw / 1440), 36px);
 }
 
 .proof-pill-glass {
-  width: 432px;
-  height: 60px;
+  width: clamp(376px, calc(432 * 100vw / 1440), 510px);
+  max-width: 100%;
+  height: clamp(54px, calc(60 * 100vw / 1440), 68px);
   padding: 10px 22px 10px 10px;
   border-radius: 100px;
   display: inline-flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(14px, calc(20 * 100vw / 1440), 24px);
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(14px) saturate(180%);
@@ -423,8 +524,8 @@ button {
 }
 
 .proof-pill-glass__icon {
-  width: 40px;
-  height: 40px;
+  width: clamp(36px, calc(40 * 100vw / 1440), 46px);
+  height: clamp(36px, calc(40 * 100vw / 1440), 46px);
   border-radius: 100px;
   flex-shrink: 0;
   display: flex;
@@ -437,53 +538,53 @@ button {
 .proof-pill-glass__texts {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(8px, calc(10 * 100vw / 1440), 12px);
   white-space: nowrap;
 }
 
 .proof-pill-glass__num {
   font-weight: 600;
-  font-size: 24px;
-  line-height: 26px;
+  font-size: clamp(20px, calc(24 * 100vw / 1440), 28px);
+  line-height: 1.0833;
   letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .proof-pill-glass__label {
   font-weight: 500;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: clamp(12.5px, calc(14 * 100vw / 1440), 16px);
+  line-height: 1.4286;
   color: rgba(255, 255, 255, 0.72);
 }
 
 .hero-desktop__title {
   margin: 0;
-  width: 584px;
+  width: 100%;
   font-weight: 600;
-  font-size: 48px;
+  font-size: clamp(36px, calc(48 * 100vw / 1440), 58px);
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: var(--text-on-dark);
 }
 
 .hero-desktop__lead {
-  margin: -20px 0 0;
-  width: 468px;
+  margin: calc(-1 * clamp(12px, calc(20 * 100vw / 1440), 24px)) 0 0;
+  width: min(clamp(380px, calc(446 * 100vw / 1440), 580px), 100%);
   font-weight: 400;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: clamp(16px, calc(18 * 100vw / 1440), 21px);
+  line-height: 1.5556;
   color: var(--text-on-dark);
 }
 
 .btn-hero-primary {
-  width: 330px;
-  height: 70px;
+  width: clamp(280px, calc(330 * 100vw / 1440), 380px);
+  height: clamp(60px, calc(70 * 100vw / 1440), 78px);
   padding: 14px 20px 14px 28px;
   border-radius: 999px;
   background: var(--accent-primary);
   color: var(--text-on-dark);
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(14px, calc(14 * 100vw / 1440), 16px);
   line-height: 22px;
   display: inline-flex;
   align-items: center;
@@ -510,20 +611,22 @@ button {
    ========================================================================== */
 .phones-carousel {
   position: absolute;
-  left: 640px;
-  top: 120px;
-  width: 760px;
-  height: 680px;
+  left: 70.833333%;
+  top: 51.111111%;
+  font-size: clamp(54px, calc(10000vw / 1440), 124px);
+  width: 7.6em;
+  height: 6.8em;
+  transform: translate(-50%, -50%);
   pointer-events: auto;
 }
 
 .phone-slide {
   position: absolute;
   /* Базовый слот в позиции центрального телефона внутри .phones-carousel */
-  left: 208.4px;
-  top: 30.4px;
-  width: 345px;
-  height: 659px;
+  left: 2.084em;
+  top: 0.304em;
+  width: 3.45em;
+  height: 6.59em;
   transform-origin: 50.14% 45.45%;
   will-change: transform, opacity;
   transition:
@@ -548,7 +651,7 @@ button {
 }
 
 .phone-slide[data-pos='left'] {
-  transform: translate3d(-249.5px, 0, 0) scale(0.6476);
+  transform: translate3d(-2.495em, 0, 0) scale(0.6476);
   z-index: 2;
   opacity: 1;
   transition:
@@ -557,13 +660,13 @@ button {
 }
 
 .phone-slide[data-pos='right'] {
-  transform: translate3d(249.7px, 0, 0) scale(0.6476);
+  transform: translate3d(2.497em, 0, 0) scale(0.6476);
   z-index: 2;
   opacity: 1;
 }
 
 .phone-slide[data-pos='leaving-right'] {
-  transform: translate3d(320px, 0, 0) scale(0.56);
+  transform: translate3d(3.2em, 0, 0) scale(0.56);
   z-index: 1;
   opacity: 0;
   transition:
@@ -572,7 +675,7 @@ button {
 }
 
 .phone-slide[data-pos='entering-left'] {
-  transform: translate3d(-320px, 0, 0) scale(0.56);
+  transform: translate3d(-3.2em, 0, 0) scale(0.56);
   z-index: 1;
   opacity: 0;
   transition: none;
@@ -605,15 +708,15 @@ button {
 }
 
 .fit-section__canvas {
-  min-height: 934px;
+  min-height: clamp(860px, calc(934 * 100vw / 1440), 1040px);
 }
 
 .fit-monk-wrap {
   position: absolute;
-  left: 54px;
-  top: 127px;
-  width: 499px;
-  height: 708px;
+  left: calc(var(--edge) + clamp(2px, calc(4 * 100vw / 1440), 8px));
+  top: clamp(104px, calc(127 * 100vw / 1440), 144px);
+  width: clamp(260px, calc(499 * 100vw / 1440), 590px);
+  height: auto;
   opacity: 0;
   transform: translate3d(-115%, 0, 0);
   transition:
@@ -629,48 +732,50 @@ button {
 }
 
 .fit-monk-img {
-  width: 499px;
-  height: 708px;
+  width: 100%;
+  height: auto;
   object-fit: cover;
 }
 
 .fit-content {
   position: relative;
-  margin-left: 604px;
-  padding-top: 120px;
-  padding-bottom: 120px;
-  width: 786px;
+  margin-left: var(--split);
+  margin-right: var(--edge);
+  padding-top: clamp(96px, calc(120 * 100vw / 1440), 140px);
+  padding-bottom: clamp(96px, calc(120 * 100vw / 1440), 140px);
+  width: auto;
 }
 
 .fit-title {
-  margin: 0 0 50px;
+  margin: 0 0 clamp(36px, calc(50 * 100vw / 1440), 60px);
   font-weight: 600;
-  font-size: 36px;
-  line-height: 46px;
+  font-size: clamp(28px, calc(36 * 100vw / 1440), 44px);
+  line-height: 1.2778;
   color: var(--text-primary);
 }
 
 .fit-grid {
   display: grid;
-  grid-template-columns: 275px 20px 107px 20px 364px;
+  grid-template-columns: 275fr 20px 107fr 20px 364fr;
   column-gap: 0;
   row-gap: 20px;
 }
 
-/* Раскладка 3 рядов по макету 1176:28995 (сумма колонок = 786px):
-   Ряд 1: 275 (1/2) | 20 (2/3) | 491 (3/6)
-   Ряд 2: 402 (1/4) | 20 (4/5) | 364 (5/6)
-   Ряд 3: 402 (1/4) | 20 (4/5) | 364 (5/6) */
+/* Пропорциональная раскладка 3 рядов по макету 1176:28995 (на 1440px ширина 786px):
+   Ряд 1: 275 (1/2) | 20px (2/3) | 491 (3/6)
+   Ряд 2: 402 (1/4) | 20px (4/5) | 364 (5/6)
+   Ряд 3: 402 (1/4) | 20px (4/5) | 364 (5/6) */
 .fit-card {
   position: relative;
   background: var(--bg-card);
   border-radius: 20px;
-  padding: 28px;
-  height: 186px;
+  padding: clamp(22px, calc(28 * 100vw / 1440), 32px);
+  min-height: clamp(180px, calc(186 * 100vw / 1440), 210px);
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: clamp(18px, calc(24 * 100vw / 1440), 28px);
   cursor: pointer;
   border: 1px solid transparent;
   box-shadow: 0 1px 2px rgba(48, 58, 53, 0.02);
@@ -757,116 +862,28 @@ button {
   margin: 0;
   width: 100%;
   font-weight: 500;
-  font-size: 18px;
+  font-size: clamp(16px, calc(18 * 100vw / 1440), 20px);
   line-height: 1.5;
   color: var(--text-primary);
 }
 
 .fit-card__text--narrow {
-  max-width: 290px;
+  max-width: min(290px, 100%);
 }
 
 /* ==========================================================================
-   ПЛАВНАЯ АДАПТАЦИЯ ПРОМЕЖУТОЧНЫХ ШИРИН (768px — 1439px)
-   При 1440px и выше — 100% 1:1 по макету Figma
+   ПЛАВНАЯ АДАПТАЦИЯ ПРОМЕЖУТОЧНЫХ ПЛАНШЕТНЫХ ШИРИН (768px — 1023px)
+   От 1024px и выше — резиновая двухколоночная сетка 1:1 по макету Figma
    ========================================================================== */
-@media (min-width: 768px) and (max-width: 1439px) {
-  .hero-desktop,
-  .hero-desktop__canvas {
-    height: clamp(750px, 100vh, 900px);
-  }
-
-  .hero-desktop__content {
-    gap: 32px;
-    bottom: 40px;
-  }
-
-  .hero-desktop__lead {
-    margin-top: -8px;
-  }
-
-  .brand-desktop {
-    left: 36px;
-  }
-
+@media (min-width: 768px) and (max-width: 1023px) {
   .nav-desktop {
     left: 50%;
     transform: translateX(-50%);
-    gap: 24px;
+    gap: 20px;
   }
 
-  .btn-header-max {
-    left: auto;
-    right: 36px;
-  }
-
-  .hero-desktop__grid-line {
-    left: 44%;
-  }
-
-  .hero-desktop__footnote {
-    left: 36px;
-    width: min(428px, 38vw);
-  }
-
-  .hero-desktop__content {
-    left: 36px;
-    width: min(523px, 44vw);
-  }
-
-  .hero-desktop__head,
-  .hero-desktop__title {
-    width: 100%;
-  }
-
-  .hero-desktop__title {
-    font-size: clamp(36px, 3.3vw, 48px);
-  }
-
-  .hero-desktop__lead {
-    width: min(446px, 100%);
-  }
-
-  .proof-pill-glass {
-    width: auto;
-    max-width: 100%;
-  }
-
-  .phones-carousel {
-    left: auto;
-    right: -20px;
-    transform: scale(clamp(0.68, 0.72vw, 1));
-    transform-origin: right center;
-  }
-
-  .fit-section__canvas {
-    display: flex;
-    align-items: flex-start;
-    gap: 32px;
-    padding: 100px 36px;
-    min-height: auto;
-  }
-
-  .fit-monk-wrap {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: clamp(280px, 34vw, 499px);
-    height: auto;
-    flex-shrink: 0;
-  }
-
-  .fit-monk-img {
-    width: 100%;
-    height: auto;
-  }
-
-  .fit-content {
-    margin-left: 0;
-    padding: 0;
-    width: auto;
-    flex: 1 1 auto;
-    min-width: 0;
+  .hero-desktop__head {
+    width: min(440px, calc(100% + 28px));
   }
 
   .fit-grid {
@@ -881,9 +898,6 @@ button {
   .fit-card--05,
   .fit-card--06 {
     grid-column: auto;
-    margin: 0;
-    width: 100%;
-    height: auto;
     min-height: 170px;
   }
 }
@@ -1181,6 +1195,7 @@ button {
 
   .fit-content {
     margin-left: 0;
+    margin-right: 0;
     width: 100%;
     padding: 48px 20px 56px;
   }

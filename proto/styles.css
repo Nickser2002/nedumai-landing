@@ -60,6 +60,10 @@ body {
   overflow-x: clip;
 }
 
+picture {
+  display: contents;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -268,9 +272,9 @@ button {
 .timer-blob--sage {
   background: radial-gradient(
     closest-side,
-    rgba(150, 196, 166, 0.85),
-    rgba(120, 168, 138, 0.35) 45%,
-    rgba(101, 125, 112, 0) 70%
+    rgba(118, 146, 129, 0.44),
+    rgba(92, 116, 102, 0.19) 45%,
+    rgba(80, 102, 90, 0) 70%
   );
   animation-name: aurora-a;
   animation-duration: 17s;
@@ -279,9 +283,9 @@ button {
 .timer-blob--emerald {
   background: radial-gradient(
     closest-side,
-    rgba(38, 168, 116, 0.9),
-    rgba(26, 128, 88, 0.4) 45%,
-    rgba(20, 90, 62, 0) 70%
+    rgba(78, 108, 92, 0.48),
+    rgba(58, 84, 70, 0.21) 45%,
+    rgba(42, 64, 53, 0) 70%
   );
   animation-name: aurora-b;
   animation-duration: 21s;
@@ -290,9 +294,9 @@ button {
 .timer-blob--teal {
   background: radial-gradient(
     closest-side,
-    rgba(70, 150, 170, 0.7),
-    rgba(52, 118, 136, 0.28) 45%,
-    rgba(40, 90, 110, 0) 70%
+    rgba(74, 104, 108, 0.24),
+    rgba(56, 82, 86, 0.1) 45%,
+    rgba(42, 64, 68, 0) 70%
   );
   animation-name: aurora-c;
   animation-duration: 25s;
@@ -301,9 +305,9 @@ button {
 .timer-blob--warm {
   background: radial-gradient(
     closest-side,
-    rgba(214, 196, 150, 0.5),
-    rgba(190, 170, 120, 0.18) 45%,
-    rgba(160, 140, 100, 0) 70%
+    rgba(154, 146, 124, 0.16),
+    rgba(130, 122, 102, 0.06) 45%,
+    rgba(110, 102, 86, 0) 70%
   );
   animation-name: aurora-d;
   animation-duration: 29s;
@@ -314,8 +318,8 @@ button {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 58%),
-    rgba(16, 22, 19, 0.24);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 58%),
+    rgba(16, 22, 19, 0.2);
 }
 
 @keyframes aurora-a {
@@ -475,7 +479,7 @@ button {
 
 .hero-desktop__lead {
   margin: -20px 0 0;
-  width: 446px;
+  width: 468px;
   font-weight: 400;
   font-size: 18px;
   line-height: 28px;
@@ -558,6 +562,9 @@ button {
   transform: translate3d(-249.5px, 0, 0) scale(0.6476);
   z-index: 2;
   opacity: 1;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.45s ease;
 }
 
 .phone-slide[data-pos='right'] {
@@ -597,7 +604,14 @@ button {
 .fit-section {
   position: relative;
   width: 100%;
-  background: var(--bg-page);
+  background:
+    radial-gradient(
+      640px 320px at 91% -4%,
+      rgba(101, 125, 112, 0.24) 0%,
+      rgba(101, 125, 112, 0.08) 48%,
+      rgba(246, 244, 239, 0) 100%
+    ),
+    var(--bg-page);
   overflow: hidden;
 }
 
@@ -649,15 +663,15 @@ button {
 
 .fit-grid {
   display: grid;
-  grid-template-columns: 275px 107px 20px 364px;
+  grid-template-columns: 275px 20px 107px 20px 364px;
   column-gap: 0;
   row-gap: 20px;
 }
 
-/* Раскладка 3 рядов по макету 1176:28995:
-   Ряд 1: 275 + gap(20) + 491 = 786 (колонки: 1 | 2..4)
-   Ряд 2: 402 + gap(20) + 364 = 786 (колонки: 1..2 | 4)
-   Ряд 3: 402 + gap(20) + 364 = 786 (колонки: 1..2 | 4) */
+/* Раскладка 3 рядов по макету 1176:28995 (сумма колонок = 786px):
+   Ряд 1: 275 (1/2) | 20 (2/3) | 491 (3/6)
+   Ряд 2: 402 (1/4) | 20 (4/5) | 364 (5/6)
+   Ряд 3: 402 (1/4) | 20 (4/5) | 364 (5/6) */
 .fit-card {
   position: relative;
   background: var(--bg-card);
@@ -681,26 +695,20 @@ button {
 
 .fit-card--01 {
   grid-column: 1 / 2;
-  margin-right: 20px;
-  width: 275px;
 }
 
 .fit-card--02 {
-  grid-column: 2 / 5;
-  margin-left: 20px;
-  width: 491px;
+  grid-column: 3 / 6;
 }
 
 .fit-card--03,
 .fit-card--05 {
-  grid-column: 1 / 3;
-  width: 402px;
+  grid-column: 1 / 4;
 }
 
 .fit-card--04,
 .fit-card--06 {
-  grid-column: 4 / 5;
-  width: 364px;
+  grid-column: 5 / 6;
 }
 
 .fit-card:hover {
@@ -766,7 +774,7 @@ button {
 }
 
 .fit-card__text--narrow {
-  max-width: 233px;
+  max-width: 290px;
 }
 
 /* ==========================================================================
@@ -1313,6 +1321,10 @@ button {
   }
 
   /* 02 - Что из этого про тебя? (Mobile) */
+  .fit-section {
+    background: var(--bg-page);
+  }
+
   .fit-section__canvas {
     min-height: auto;
   }
@@ -1414,6 +1426,7 @@ button {
   }
 
   .phone-slide,
+  .phone-slide[data-pos],
   .fit-monk-wrap,
   .fit-card,
   .nav-desktop__link::after,

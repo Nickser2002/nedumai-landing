@@ -70,7 +70,7 @@
 
         window.setTimeout(() => {
           isAnimating = false;
-        }, 550);
+        }, 620);
       }, 450);
     };
 

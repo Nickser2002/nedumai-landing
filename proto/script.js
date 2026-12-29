@@ -3,7 +3,6 @@
    - Умная шапка (скрытие при скролле вниз, контраст над светлым блоком, маска телефонов)
    - Карусель трёх телефонов (зацикленная, смена каждые 3.5 с)
    - Выплывающий слева монах при попадании блока 02 в зону видимости
-   - Лёгкий 3D-наклон и выделение карточек блока 02
    ========================================================================== */
 
 (() => {
@@ -59,12 +58,12 @@
       header.classList.toggle('is-hidden', isHeaderHidden);
 
       // Над светлым блоком логотип и пункты меню становятся тёмными (#303a35);
-      // переключаем чуть выше верхней границы текста (29px), чтобы при скролле через границу не было «тёмное на тёмном»
+      // переключаем на 35% высоты шапки, когда светлый блок доходит до строки меню (top: 29px)
       if (isMobile || !fitSection) {
         header.classList.remove('is-over-light');
       } else {
         const fitRect = fitSection.getBoundingClientRect();
-        header.classList.toggle('is-over-light', fitRect.top <= 24);
+        header.classList.toggle('is-over-light', fitRect.top <= headerHeight * 0.35);
       }
 
       // Скрываем верхнюю часть телефонов под шапкой (79px), оставляя фон и аврору
@@ -118,23 +117,37 @@
         return;
       }
 
-      // Левый плавно выезжает в центр и становится большим
+      // Убираем возможные незавершённые дубли перед стартом перехода
+      carousel.querySelectorAll('.phone-slide-ghost').forEach((el) => el.remove());
+
+      // Создаём декоративный дубль уходящего правого телефона, не входящий в список slides
+      const ghost = document.createElement('div');
+      ghost.className = 'phone-slide-ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.dataset.pos = 'right';
+      const rightPicture = rightSlide.querySelector('picture');
+      if (rightPicture) {
+        ghost.appendChild(rightPicture.cloneNode(true));
+      }
+
+      // Правый телефон мгновенно без перехода переносится за левый край, дубль остаётся справа
+      rightSlide.dataset.pos = 'entering-left';
+      carousel.appendChild(ghost);
+      void carousel.offsetWidth;
+
+      // Одновременно: дубль уходит вправо, левый -> центр, центр -> право, новый левый появляется слева
+      ghost.dataset.pos = 'leaving-right';
       leftSlide.dataset.pos = 'center';
-      // Центральный плавно уезжает вправо и уменьшается
       centerSlide.dataset.pos = 'right';
-      // Правый уходит за правый край и мягко появляется слева
-      rightSlide.dataset.pos = 'leaving-right';
+      rightSlide.dataset.pos = 'left';
 
       window.setTimeout(() => {
-        rightSlide.dataset.pos = 'entering-left';
-        // Принудительный reflow для мгновенного переноса без анимации
-        void rightSlide.offsetWidth;
-        rightSlide.dataset.pos = 'left';
+        ghost.remove();
+      }, 470);
 
-        window.setTimeout(() => {
-          isAnimating = false;
-        }, 620);
-      }, 450);
+      window.setTimeout(() => {
+        isAnimating = false;
+      }, 1230);
     };
 
     const startCarousel = () => {
@@ -188,44 +201,9 @@
             }
           });
         },
-        { threshold: 0.16 }
+        { threshold: 0.25 }
       );
       monkObserver.observe(fitSection);
     }
   }
-
-  /* ------------------------------------------------------------------------
-     4. Карточки блока «Что из этого про тебя?»: лёгкий 3D-наклон и выбор
-     ------------------------------------------------------------------------ */
-  const cards = document.querySelectorAll('.fit-card');
-  cards.forEach((card) => {
-    const toggleCard = () => {
-      const selected = card.classList.toggle('is-selected');
-      card.setAttribute('aria-pressed', String(selected));
-    };
-
-    card.addEventListener('click', toggleCard);
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleCard();
-      }
-    });
-
-    if (!prefersReducedMotion) {
-      card.addEventListener('mousemove', (event) => {
-        if (window.innerWidth <= 767) return;
-        const rect = card.getBoundingClientRect();
-        const nx = (event.clientX - rect.left) / rect.width - 0.5;
-        const ny = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.setProperty('--ry', `${(nx * 2.4).toFixed(2)}deg`);
-        card.style.setProperty('--rx', `${(-ny * 2.4).toFixed(2)}deg`);
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.removeProperty('--rx');
-        card.style.removeProperty('--ry');
-      });
-    }
-  });
 })();

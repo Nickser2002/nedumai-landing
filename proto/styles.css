@@ -104,6 +104,13 @@ button {
   right: 0;
   z-index: 100;
   pointer-events: none;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
 }
 
 .header-desktop {
@@ -128,7 +135,7 @@ button {
   line-height: 20px;
   color: var(--text-on-dark);
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  transition: color 0.3s ease, opacity 0.2s ease;
 }
 
 .brand-desktop:hover {
@@ -147,13 +154,14 @@ button {
   line-height: 20px;
   color: var(--text-on-dark);
   white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
 .nav-desktop__link {
   position: relative;
   display: inline-block;
   padding-bottom: 2px;
-  transition: opacity 0.2s ease;
+  transition: color 0.3s ease, opacity 0.2s ease;
 }
 
 .nav-desktop__link::after {
@@ -213,6 +221,12 @@ button {
 .btn-header-max:active {
   background: var(--accent-active);
   transform: translateY(1px);
+}
+
+/* Над светлым блоком («Что из этого про тебя?» и ниже) текст шапки становится тёмным */
+.site-header.is-over-light .brand-desktop,
+.site-header.is-over-light .nav-desktop {
+  color: var(--text-primary);
 }
 
 .header-mobile {
@@ -635,6 +649,7 @@ button {
   height: 6.8em;
   transform: translate(-50%, -50%);
   pointer-events: auto;
+  clip-path: inset(var(--phones-clip-top, 0px) -100vw -100vh -100vw);
 }
 
 .phone-slide {
@@ -1309,6 +1324,10 @@ button {
     transform: none;
   }
 
+  .site-header,
+  .brand-desktop,
+  .nav-desktop,
+  .nav-desktop__link,
   .phone-slide,
   .phone-slide[data-pos],
   .fit-monk-wrap,

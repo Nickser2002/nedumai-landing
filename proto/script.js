@@ -1,5 +1,6 @@
 /* ==========================================================================
    Интерактивность прототипа «Недумай»
+   - Умная шапка (скрытие при скролле вниз, контраст над светлым блоком, маска телефонов)
    - Карусель трёх телефонов (зацикленная, смена каждые 3.5 с)
    - Выплывающий слева монах при попадании блока 02 в зону видимости
    - Лёгкий 3D-наклон и выделение карточек блока 02
@@ -9,10 +10,92 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Карусель трёх телефонов:
+     1. Умная шапка и маска для телефонов первого экрана
+     ------------------------------------------------------------------------ */
+  const header = document.getElementById('site-header');
+  const headerDesktop = header ? header.querySelector('.header-desktop') : null;
+  const heroDesktop = document.querySelector('.hero-desktop');
+  const heroMobile = document.querySelector('.hero-mobile');
+  const fitSection = document.getElementById('fit');
+  const carousel = document.getElementById('phones-carousel');
+
+  if (header) {
+    const SCROLL_THRESHOLD = 8;
+    let lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    let isHeaderHidden = false;
+    let rafId = 0;
+
+    const updateHeaderAndPhones = () => {
+      const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const isMobile = window.innerWidth <= 767;
+      const activeHero = isMobile ? heroMobile : heroDesktop;
+      const headerHeight = isMobile
+        ? header.offsetHeight || 62
+        : (headerDesktop && headerDesktop.offsetHeight) || 79;
+
+      // Пока пользователь на первом экране, шапка всегда видима
+      const heroRect = activeHero ? activeHero.getBoundingClientRect() : null;
+      const isPastHero = heroRect ? heroRect.bottom <= headerHeight : currentY > 0;
+
+      if (!isPastHero || currentY <= 0) {
+        isHeaderHidden = false;
+        lastScrollY = currentY;
+      } else {
+        const delta = currentY - lastScrollY;
+        if (delta > SCROLL_THRESHOLD) {
+          isHeaderHidden = true;
+          lastScrollY = currentY;
+        } else if (delta < -SCROLL_THRESHOLD) {
+          isHeaderHidden = false;
+          lastScrollY = currentY;
+        } else if (
+          (isHeaderHidden && currentY > lastScrollY) ||
+          (!isHeaderHidden && currentY < lastScrollY)
+        ) {
+          lastScrollY = currentY;
+        }
+      }
+
+      header.classList.toggle('is-hidden', isHeaderHidden);
+
+      // Над светлым блоком логотип и пункты меню становятся тёмными (#303a35)
+      if (isMobile || !fitSection) {
+        header.classList.remove('is-over-light');
+      } else {
+        const fitRect = fitSection.getBoundingClientRect();
+        header.classList.toggle('is-over-light', fitRect.top <= headerHeight * 0.5);
+      }
+
+      // Скрываем верхнюю часть телефонов под шапкой (79px), оставляя фон и аврору
+      if (carousel) {
+        if (isMobile) {
+          carousel.style.removeProperty('--phones-clip-top');
+        } else {
+          const carouselRect = carousel.getBoundingClientRect();
+          const clipBoundary = isHeaderHidden ? 0 : headerHeight;
+          const clipTop = Math.max(0, clipBoundary - carouselRect.top);
+          carousel.style.setProperty('--phones-clip-top', `${clipTop.toFixed(2)}px`);
+        }
+      }
+    };
+
+    const scheduleHeaderUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateHeaderAndPhones();
+      });
+    };
+
+    window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
+    window.addEventListener('resize', scheduleHeaderUpdate, { passive: true });
+    updateHeaderAndPhones();
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Карусель трёх телефонов:
         левый -> центр -> правый -> уходит и появляется слева
      ------------------------------------------------------------------------ */
-  const carousel = document.getElementById('phones-carousel');
   if (carousel) {
     const slides = Array.from(carousel.querySelectorAll('.phone-slide'));
     let carouselTimer = null;
@@ -88,9 +171,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Монах с котиком: один раз плавно выплывает слева при появлении блока 02
+     3. Монах с котиком: один раз плавно выплывает слева при появлении блока 02
      ------------------------------------------------------------------------ */
-  const fitSection = document.getElementById('fit');
   const monkWrap = document.getElementById('fit-monk');
   if (monkWrap && fitSection) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -112,7 +194,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Карточки блока «Что из этого про тебя?»: лёгкий 3D-наклон и выбор
+     4. Карточки блока «Что из этого про тебя?»: лёгкий 3D-наклон и выбор
      ------------------------------------------------------------------------ */
   const cards = document.querySelectorAll('.fit-card');
   cards.forEach((card) => {

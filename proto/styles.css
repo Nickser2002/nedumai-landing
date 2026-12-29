@@ -1239,6 +1239,7 @@ button {
   .fit-card--05,
   .fit-card--06 {
     width: 100%;
+    min-height: 0;
     height: auto;
     margin: 0;
     padding: 20px;

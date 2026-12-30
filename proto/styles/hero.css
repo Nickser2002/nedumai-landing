@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Первый экран (Desktop резиновый, эталон 1440x900) и карусель телефонов
+   ========================================================================== */
+
+.hero-desktop {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  height: clamp(780px, calc(900 * 100vw / 1440), 1080px);
+  background: var(--bg-hero-dark);
+  overflow: hidden;
+}
+
+.hero-desktop__canvas {
+  height: 100%;
+  z-index: 2;
+}
+
+.hero-desktop__grid-line {
+  position: absolute;
+  left: var(--split);
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.hero-desktop__footnote {
+  position: absolute;
+  left: var(--edge);
+  top: clamp(108px, calc(130 * 100vw / 1440), 144px);
+  width: min(clamp(360px, calc(428 * 100vw / 1440), 540px), calc(var(--split) - var(--edge) - var(--space-24)));
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  line-height: 1.5833;
+  color: var(--text-footnote);
+}
+
+.hero-desktop__content {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--edge);
+  width: calc(var(--split) - var(--edge) - clamp(16px, calc(31 * 100vw / 1440), 44px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(clamp(32px, calc(50 * 100vw / 1440), 58px) - var(--space-hero-gap));
+}
+
+.hero-desktop__head {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(22px, calc(30 * 100vw / 1440), 36px);
+}
+
+.proof-pill-glass {
+  width: clamp(376px, calc(432 * 100vw / 1440), 510px);
+  max-width: 100%;
+  height: clamp(54px, calc(60 * 100vw / 1440), 68px);
+  padding: 11px 23px 11px 11px;
+  border-radius: var(--radius-round);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, calc(20 * 100vw / 1440), 24px);
+  background: var(--glass-surface);
+  border: 0;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    0 1px 1.5px rgba(48, 58, 53, 0.06),
+    0 8px 24px rgba(48, 58, 53, 0.12);
+}
+
+.proof-pill-glass__icon {
+  width: clamp(36px, calc(40 * 100vw / 1440), 46px);
+  height: clamp(36px, calc(40 * 100vw / 1440), 46px);
+  border-radius: var(--radius-round);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-surface);
+  border: 0;
+}
+
+.proof-pill-glass__texts {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, calc(10 * 100vw / 1440), 12px);
+  white-space: nowrap;
+}
+
+.proof-pill-glass__num {
+  font-weight: 600;
+  font-size: var(--fs-metric);
+  line-height: 1.0833;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.proof-pill-glass__label {
+  font-weight: 500;
+  font-size: var(--fs-pill-label);
+  line-height: 1.4286;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-desktop__title {
+  margin: 0;
+  width: 100%;
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text-on-dark);
+}
+
+.hero-desktop__lead {
+  margin: 0;
+  width: min(calc(523 * 100vw / 1440), 100%);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.5556;
+  color: var(--text-on-dark);
+}
+
+.btn-hero-primary {
+  margin-top: var(--space-hero-gap);
+  width: clamp(280px, calc(330 * 100vw / 1440), 380px);
+  height: clamp(60px, calc(70 * 100vw / 1440), 78px);
+  padding: 14px var(--space-20) 14px var(--space-28);
+  border-radius: var(--radius-pill);
+  background: var(--accent-hero-btn);
+  color: var(--text-on-dark);
+  font-weight: 600;
+  font-size: var(--fs-cta);
+  line-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px -8px rgba(20, 28, 24, 0.4);
+  transition: background-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease;
+}
+
+.btn-hero-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 16px 32px -8px rgba(16, 22, 19, 0.5);
+}
+
+.btn-hero-primary:active {
+  background: var(--accent-active);
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   КАРУСЕЛЬ ТРЁХ ТЕЛЕФОНОВ (Desktop)
+   Корпус центрального телефона в макете: x=893.4, y=165.4, 256x569
+   PNG с тенью: 345x659 (смещение корпуса внутри PNG: left=45, top=15)
+   ========================================================================== */
+.phones-carousel {
+  position: absolute;
+  left: 70.833333%;
+  top: 51.111111%;
+  font-size: clamp(54px, calc(10000vw / 1440), 124px);
+  width: 7.6em;
+  height: 6.8em;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  clip-path: inset(var(--phones-clip-top, 0px) -100vw -100vh -100vw);
+}
+
+.phone-slide,
+.phone-slide-ghost {
+  position: absolute;
+  left: 2.084em;
+  top: 0.304em;
+  width: 3.45em;
+  height: 6.59em;
+  transform-origin: 50.14% 45.45%;
+  will-change: transform, opacity;
+  transition:
+    transform 1s var(--ease-out),
+    opacity 0.55s ease;
+  outline: none;
+}
+
+.phone-slide-ghost {
+  pointer-events: none;
+}
+
+.phone-slide img,
+.phone-slide-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.phone-slide[data-pos='center'] {
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 3;
+  opacity: 1;
+  cursor: default;
+  transition:
+    transform 1s var(--ease-out) 0.21s,
+    opacity 0.55s ease 0.21s;
+}
+
+.phone-slide[data-pos='left'] {
+  transform: translate3d(-2.495em, 0, 0) scale(0.6476);
+  z-index: 2;
+  opacity: 1;
+  transition:
+    transform 1s var(--ease-out) 0.21s,
+    opacity 0.55s ease 0.21s;
+}
+
+.phone-slide[data-pos='right'],
+.phone-slide-ghost[data-pos='right'] {
+  transform: translate3d(2.497em, 0, 0) scale(0.6476);
+  z-index: 2;
+  opacity: 1;
+  transition:
+    transform 1s var(--ease-out) 0.21s,
+    opacity 0.55s ease 0.21s;
+}
+
+.phone-slide[data-pos='leaving-right'],
+.phone-slide-ghost[data-pos='leaving-right'] {
+  transform: translate3d(3.4em, 0, 0) scale(0.55);
+  z-index: 1;
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.32, 0, 0.2, 1),
+    opacity 0.45s cubic-bezier(0.32, 0, 0.2, 1);
+}
+
+.phone-slide[data-pos='entering-left'] {
+  transform: translate3d(-4.05em, 0, 0) scale(0.55);
+  z-index: 1;
+  opacity: 0;
+  transition: none;
+}
+
+.phone-slide:focus-visible img {
+  filter: drop-shadow(0 0 0 2px rgba(255, 255, 255, 0.5));
+}
+
+.hero-mobile,
+.mobile-section-divider {
+  display: none;
+}

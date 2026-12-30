@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Аврора первого экрана: 4 крупных перехлёстывающихся пятна (из mini-app)
+   Длительности слегка замедлены (22-37s) для плавного перелива в норме <= 5.5
+   ========================================================================== */
+
+.timer-aurora {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+  background: var(--bg-hero-dark);
+}
+
+.timer-blob {
+  position: absolute;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.timer-blob--sage {
+  left: -64.5%;
+  top: -32%;
+  width: 165%;
+  height: 140%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(150, 196, 166, 0.72) 0%,
+    rgba(116, 160, 134, 0.28) 45%,
+    rgba(116, 160, 134, 0) 72%
+  );
+  animation-name: aurora-sage;
+  animation-duration: 22s;
+  animation-delay: -3s;
+}
+
+@keyframes aurora-sage {
+  0% {
+    transform: translate3d(-12%, -10%, 0) scale(0.86);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28%, 10%, 0) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-24%, 24%, 0) scale(0.94);
+    opacity: 0.8;
+  }
+}
+
+.timer-blob--emerald {
+  left: -14.5%;
+  top: -15.5%;
+  width: 185%;
+  height: 155%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(44, 152, 110, 0.78) 0%,
+    rgba(28, 116, 82, 0.32) 45%,
+    rgba(28, 116, 82, 0) 72%
+  );
+  animation-name: aurora-emerald;
+  animation-duration: 27s;
+  animation-delay: -11s;
+}
+
+@keyframes aurora-emerald {
+  0% {
+    transform: translate3d(26%, 24%, 0) scale(1.12);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-26%, -6%, 0) scale(0.86);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(24%, -24%, 0) scale(1);
+    opacity: 0.86;
+  }
+}
+
+.timer-blob--teal {
+  left: -28.5%;
+  top: -40%;
+  width: 155%;
+  height: 130%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(72, 142, 156, 0.56) 0%,
+    rgba(50, 108, 122, 0.22) 45%,
+    rgba(50, 108, 122, 0) 72%
+  );
+  animation-name: aurora-teal;
+  animation-duration: 32s;
+  animation-delay: -18s;
+}
+
+@keyframes aurora-teal {
+  0% {
+    transform: translate3d(-28%, -24%, 0) scale(0.94);
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(24%, 26%, 0) scale(0.86);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(28%, -24%, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.timer-blob--warm {
+  left: -12.5%;
+  top: 28%;
+  width: 145%;
+  height: 120%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(214, 196, 150, 0.38) 0%,
+    rgba(186, 166, 118, 0.14) 45%,
+    rgba(186, 166, 118, 0) 72%
+  );
+  animation-name: aurora-warm;
+  animation-duration: 37s;
+  animation-delay: -6s;
+}
+
+@keyframes aurora-warm {
+  0% {
+    transform: translate3d(-32%, 24%, 0) scale(1.12);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(28%, 8%, 0) scale(0.86);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-24%, -28%, 0) scale(0.94);
+    opacity: 0.84;
+  }
+}
+
+.timer-frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 55%),
+    rgba(16, 22, 19, 0.28);
+}

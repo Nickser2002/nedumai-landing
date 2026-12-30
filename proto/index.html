@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Недумай — кликабельный прототип лендинга</title>
+    <meta
+      name="description"
+      content="Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой."
+    />
+    <meta name="theme-color" content="#202723" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/icons/logo-mark-mobile-1171-29602.svg"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/aurora.css" />
+    <link rel="stylesheet" href="./styles/hero.css" />
+    <link rel="stylesheet" href="./styles/fit.css" />
+    <link rel="stylesheet" href="./styles/mobile.css" />
+    <link rel="stylesheet" href="./styles/motion.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         ШАПКА САЙТА (Desktop: резиновая на 100% ширины x 79; Mobile: 366x50 стеклянная пилюля)
+         ==================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="header-desktop">
+        <div class="canvas-fluid header-desktop__inner">
+          <a href="#hero" class="brand-desktop" aria-label="Недумай — в начало">Недумай</a>
+
+          <nav class="nav-desktop" aria-label="Основная навигация">
+            <a href="#how" class="nav-desktop__link">Как проходит</a>
+            <a href="#coach" class="nav-desktop__link">О ведущем</a>
+            <a href="#faq" class="nav-desktop__link">Вопросы</a>
+          </nav>
+
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-max"
+          >
+            <span>Открыть в MAX</span>
+            <img
+              src="./assets/icons/icon-arrow-header-1176-29154.svg"
+              width="15"
+              height="15"
+              alt=""
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
+
+      <div class="header-mobile">
+        <div class="header-mobile__pill">
+          <a href="#hero" class="brand-mobile" aria-label="Недумай — в начало">
+            <img
+              src="./assets/icons/logo-mark-mobile-1171-29602.svg"
+              width="20"
+              height="20"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Недумай</span>
+          </a>
+
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-header-max-mobile"
+          >
+            <span>Открыть в MAX</span>
+            <img
+              src="./assets/icons/icon-arrow-mobile-1171-29608.svg"
+              width="13"
+              height="13"
+              alt=""
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="hero">
+      <!-- ==================================================================
+           01 - ПЕРВЫЙ ЭКРАН (HERO) — Desktop 1440 (1176:28995)
+           ================================================================== -->
+      <section class="hero-desktop" aria-label="Первый экран">
+        <!-- Переливающиеся пятна авроры из 4 крупных волн, ограниченные первым экраном -->
+        <div class="timer-aurora timer-orbit" aria-hidden="true">
+          <span class="timer-blob timer-blob--sage"></span>
+          <span class="timer-blob timer-blob--emerald"></span>
+          <span class="timer-blob timer-blob--teal"></span>
+          <span class="timer-blob timer-blob--warm"></span>
+        </div>
+        <div class="timer-frost" aria-hidden="true"></div>
+
+        <div class="canvas-fluid hero-desktop__canvas">
+          <!-- Тонкая вертикальная линия сетки из макета Figma (x = 604 на 1440px, ≈41.94% ширины) -->
+          <div class="hero-desktop__grid-line" aria-hidden="true"></div>
+
+          <p class="hero-desktop__footnote">
+            * Проект существует на средства основателя и добровольную поддержку участников.
+            Платных продуктов и услуг нет.
+          </p>
+
+          <div class="hero-desktop__content">
+            <div class="hero-desktop__head">
+              <div class="proof-pill-glass">
+                <div class="proof-pill-glass__icon" aria-hidden="true">
+                  <img
+                    src="./assets/icons/icon-clock-proof-1176-29139.svg"
+                    width="17"
+                    height="17"
+                    alt=""
+                  />
+                </div>
+                <div class="proof-pill-glass__texts">
+                  <span class="proof-pill-glass__num">12&nbsp;000&nbsp;+</span>
+                  <span class="proof-pill-glass__label">минут в тишине провели участники</span>
+                </div>
+              </div>
+
+              <h1 class="hero-desktop__title">Твоя голова не должна работать 24/7</h1>
+            </div>
+
+            <p class="hero-desktop__lead">
+              Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой.
+              Начни с&nbsp;7&nbsp;дней: по&nbsp;15&nbsp;минут в&nbsp;удобное время, с&nbsp;простыми
+              заданиями и&nbsp;личными ответами&nbsp;ведущего.
+            </p>
+
+            <a
+              href="https://max.ru/id4345235794_1_bot?startapp=start"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-hero-primary"
+            >
+              Попробовать бесплатно
+            </a>
+          </div>
+
+          <!-- Карусель трёх телефонов справа -->
+          <div
+            class="phones-carousel"
+            id="phones-carousel"
+            role="region"
+            aria-label="Экраны мини-приложения Недумай"
+          >
+            <button
+              type="button"
+              class="phone-slide"
+              data-slot="0"
+              data-pos="left"
+              aria-label="Экран статистики — показать в центре"
+            >
+              <picture>
+                <source srcset="./assets/phones/phone-left-1180-29298-2x-transparent.webp" type="image/webp" />
+                <img
+                  src="./assets/phones/phone-left-1180-29298-2x-transparent.png"
+                  width="224"
+                  height="427"
+                  alt="Экран статистики в мини-приложении Недумай"
+                  draggable="false"
+                />
+              </picture>
+            </button>
+
+            <button
+              type="button"
+              class="phone-slide"
+              data-slot="1"
+              data-pos="center"
+              aria-label="Главный экран практики Остановиться"
+            >
+              <picture>
+                <source srcset="./assets/phones/phone-center-1176-28998-2x-transparent.webp" type="image/webp" />
+                <img
+                  src="./assets/phones/phone-center-1176-28998-2x-transparent.png"
+                  width="345"
+                  height="659"
+                  alt="Экран практики Остановиться с таймером на 15 минут"
+                  draggable="false"
+                />
+              </picture>
+            </button>
+
+            <button
+              type="button"
+              class="phone-slide"
+              data-slot="2"
+              data-pos="right"
+              aria-label="Экран рейтинга — показать в центре"
+            >
+              <picture>
+                <source srcset="./assets/phones/phone-right-1180-29430-2x-transparent.webp" type="image/webp" />
+                <img
+                  src="./assets/phones/phone-right-1180-29430-2x-transparent.png"
+                  width="224"
+                  height="427"
+                  alt="Экран рейтинга участников в мини-приложении Недумай"
+                  draggable="false"
+                />
+              </picture>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           01 - ПЕРВЫЙ ЭКРАН (HERO) — Mobile 390 (1171:29610)
+           ================================================================== -->
+      <section class="hero-mobile" aria-label="Первый экран (мобильная версия)">
+        <div class="hero-mobile__headline">
+          <h1 class="hero-mobile__title">Твоя голова не должна работать 24/7</h1>
+          <div class="hero-mobile__lead">
+            <p>
+              Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой.
+            </p>
+            <p>
+              Начни с 7 дней: по 15 минут в удобное время, с простыми заданиями и личными ответами
+              ведущего.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-mobile__cta-group">
+          <a
+            href="https://max.ru/id4345235794_1_bot?startapp=start"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-hero-mobile"
+          >
+            <span>Попробовать бесплатно*</span>
+            <span class="btn-hero-mobile__pill">в MAX</span>
+          </a>
+          <p class="hero-mobile__footnote">
+            * Проект существует на средства основателя и добровольную поддержку участников.
+            Платных продуктов и услуг нет.
+          </p>
+          <p class="hero-mobile__messengers">В MAX и Telegram</p>
+        </div>
+
+        <div class="proof-mobile">
+          <div class="proof-mobile__icon" aria-hidden="true">
+            <img
+              src="./assets/icons/icon-clock-mobile-1171-29622.svg"
+              width="17"
+              height="17"
+              alt=""
+            />
+          </div>
+          <span class="proof-mobile__num">12&nbsp;000&nbsp;+</span>
+          <span class="proof-mobile__label">минут в тишине</span>
+        </div>
+
+        <div class="hero-mobile__stage">
+          <img
+            class="hero-mobile__aura"
+            src="./assets/icons/sage-aura-mobile.svg"
+            width="362"
+            height="362"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <picture>
+            <source srcset="./assets/phones/phone-mobile-1171-29629-2x-transparent.webp" type="image/webp" />
+            <img
+              class="hero-mobile__phone"
+              src="./assets/phones/phone-mobile-1171-29629-2x-transparent.png"
+              width="220"
+              height="412"
+              alt="Экран практики Остановиться в мини-приложении Недумай"
+            />
+          </picture>
+
+          <div class="hero-mobile__bubble">
+            <p>Привет! Это ежедневная медитация в тишине — от 15 минут без музыки и костылей.</p>
+          </div>
+
+          <img
+            class="hero-mobile__mascot-shadow"
+            src="./assets/monk/mascot-ground-shadow.svg"
+            width="130"
+            height="36"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <picture>
+            <source srcset="./assets/monk/mobile-mascot.webp" type="image/webp" />
+            <img
+              class="hero-mobile__mascot"
+              src="./assets/monk/mobile-mascot.png"
+              width="152"
+              height="118"
+              alt="Монах с котиком"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <div class="mobile-section-divider" aria-hidden="true"></div>
+
+      <!-- ==================================================================
+           02 - БЛОК «ЧТО ИЗ ЭТОГО ПРО ТЕБЯ?»
+           ================================================================== -->
+      <section class="fit-section" id="fit" aria-labelledby="fit-title">
+        <div class="canvas-fluid fit-section__canvas">
+          <!-- Иллюстрация монаха с котиком v3 (выплывает слева при появлении блока) -->
+          <div class="fit-monk-wrap" id="fit-monk">
+            <picture>
+              <source srcset="./assets/monk/monk-v3-transparent.webp" type="image/webp" />
+              <img
+                class="fit-monk-img"
+                src="./assets/monk/monk-v3-transparent.png"
+                width="499"
+                height="708"
+                loading="lazy"
+                decoding="async"
+                alt="Монах с котиком показывает на карточки"
+              />
+            </picture>
+          </div>
+
+          <div class="fit-content">
+            <h2 class="fit-title" id="fit-title">Что из этого про тебя?</h2>
+
+            <div class="fit-grid">
+              <article class="fit-card fit-card--01">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-01.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">01</span>
+                </div>
+                <p class="fit-card__text">Просыпаешься, а мысли уже бегут</p>
+              </article>
+
+              <article class="fit-card fit-card--02">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-02.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">02</span>
+                </div>
+                <p class="fit-card__text">
+                  Весь день в делах и телефоне, а&nbsp;к&nbsp;вечеру голова гудит так, что не получается
+                  выдохнуть.
+                </p>
+              </article>
+
+              <article class="fit-card fit-card--03">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-03.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">03</span>
+                </div>
+                <p class="fit-card__text">Тянешься к телефону в любую свободную минуту</p>
+              </article>
+
+              <article class="fit-card fit-card--04">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-04.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">04</span>
+                </div>
+                <p class="fit-card__text">Вечером хочется сбежать от всех из-за усталости</p>
+              </article>
+
+              <article class="fit-card fit-card--05">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-05.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">05</span>
+                </div>
+                <p class="fit-card__text fit-card__text--narrow">
+                  Ложишься спать, а мысли в&nbsp;голове крутятся ещё час
+                </p>
+              </article>
+
+              <article class="fit-card fit-card--06">
+                <div class="fit-card__header">
+                  <div class="fit-card__medallion" aria-hidden="true">
+                    <img src="./assets/icons/icon-card-06.svg" width="22" height="22" alt="" />
+                  </div>
+                  <span class="fit-card__badge">06</span>
+                </div>
+                <p class="fit-card__text">
+                  Пробовал медитировать, но так и&nbsp;не пришел к регулярности
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

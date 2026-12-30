@@ -1,0 +1,42 @@
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION
+   Отключает анимации (аврору останавливает, убирает переходы и сдвиги)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .timer-blob[class] {
+    animation: none;
+    transform: none;
+    opacity: 0.86;
+  }
+
+  .site-header,
+  .brand-desktop,
+  .nav-desktop,
+  .nav-desktop__link,
+  .phone-slide,
+  .phone-slide-ghost,
+  .phone-slide[data-pos],
+  .fit-monk-wrap,
+  .fit-card,
+  .nav-desktop__link::after,
+  .btn-header-max,
+  .btn-header-max img,
+  .btn-hero-primary,
+  .btn-hero-mobile {
+    transition: none;
+  }
+
+  .fit-card:hover {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .fit-monk-wrap {
+    opacity: 1;
+    transform: none;
+  }
+}

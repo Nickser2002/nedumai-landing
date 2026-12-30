@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Блок 02 — «Что из этого про тебя?» (Desktop 1440, Tablet, Mobile 390)
+   ========================================================================== */
+
+.fit-section {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(
+      460px 240px at 94% -2%,
+      rgba(101, 125, 112, 0.28) 0%,
+      rgba(101, 125, 112, 0.09) 46%,
+      rgba(246, 244, 239, 0) 100%
+    ),
+    var(--bg-page);
+  overflow: hidden;
+}
+
+.fit-section__canvas {
+  min-height: clamp(860px, calc(934 * 100vw / 1440), 1040px);
+}
+
+.fit-monk-wrap {
+  position: absolute;
+  left: calc(var(--edge) + clamp(2px, calc(4 * 100vw / 1440), 8px));
+  top: clamp(104px, calc(127 * 100vw / 1440), 144px);
+  width: clamp(260px, calc(499 * 100vw / 1440), 590px);
+  height: auto;
+  opacity: 0;
+  transform: translate3d(-28%, 12px, 0) scale(0.97);
+  transition:
+    transform 0.85s var(--ease-out),
+    opacity 0.85s var(--ease-out);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.fit-monk-wrap.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.fit-monk-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.fit-content {
+  position: relative;
+  margin-left: var(--split);
+  margin-right: var(--edge);
+  padding-top: var(--space-section-y);
+  padding-bottom: var(--space-section-y);
+  width: auto;
+}
+
+.fit-title {
+  margin: 0 0 clamp(36px, calc(50 * 100vw / 1440), 60px);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 1.2778;
+  color: var(--text-primary);
+}
+
+.fit-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 275fr)
+    var(--space-grid-gap)
+    minmax(0, 107fr)
+    var(--space-grid-gap)
+    minmax(0, 364fr);
+  column-gap: 0;
+  row-gap: var(--space-grid-gap);
+}
+
+/* Пропорциональная раскладка 3 рядов по макету 1176:28995 (на 1440px ширина 786px):
+   Ряд 1: 275 (1/2) | 20px (2/3) | 491 (3/6)
+   Ряд 2: 402 (1/4) | 20px (4/5) | 364 (5/6)
+   Ряд 3: 402 (1/4) | 20px (4/5) | 364 (5/6) */
+.fit-card {
+  position: relative;
+  min-width: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: clamp(22px, calc(28 * 100vw / 1440), 38px);
+  min-height: clamp(170px, calc(186 * 100vw / 1440), 330px);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, calc(24 * 100vw / 1440), 32px);
+  cursor: default;
+  border: 0;
+  box-shadow: 0 1px 2px rgba(48, 58, 53, 0.02);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out);
+  will-change: transform;
+}
+
+.fit-card--01 {
+  grid-column: 1 / 2;
+}
+
+.fit-card--02 {
+  grid-column: 3 / 6;
+}
+
+.fit-card--03,
+.fit-card--05 {
+  grid-column: 1 / 4;
+}
+
+.fit-card--04,
+.fit-card--06 {
+  grid-column: 5 / 6;
+}
+
+@media (min-width: 1440px) {
+  .fit-card {
+    min-height: 186px;
+  }
+
+  .fit-card--01 {
+    aspect-ratio: 275 / 186;
+  }
+
+  .fit-card--02 {
+    aspect-ratio: 491 / 186;
+  }
+
+  .fit-card--03,
+  .fit-card--05 {
+    aspect-ratio: 402 / 186;
+  }
+
+  .fit-card--04,
+  .fit-card--06 {
+    aspect-ratio: 364 / 186;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fit-card:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      0 6px 14px rgba(48, 58, 53, 0.05),
+      0 20px 36px -12px rgba(48, 58, 53, 0.12);
+  }
+}
+
+.fit-card__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fit-card__medallion {
+  width: clamp(40px, calc(44 * 100vw / 1440), 58px);
+  height: clamp(40px, calc(44 * 100vw / 1440), 58px);
+  border-radius: clamp(10px, calc(12 * 100vw / 1440), 16px);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fit-card__medallion img {
+  width: clamp(20px, calc(22 * 100vw / 1440), 29px);
+  height: clamp(20px, calc(22 * 100vw / 1440), 29px);
+}
+
+.fit-card__badge {
+  padding: clamp(4px, calc(4 * 100vw / 1440), 5px) clamp(12px, calc(12 * 100vw / 1440), 16px);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  font-weight: 600;
+  font-size: var(--fs-badge);
+  line-height: 1.3846;
+  color: var(--accent-primary);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.fit-card__text {
+  margin: 0;
+  width: 100%;
+  font-weight: 500;
+  font-size: var(--fs-card);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.fit-card__text--narrow {
+  max-width: min(clamp(260px, calc(290 * 100vw / 1440), 390px), 100%);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .fit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  .fit-card--01,
+  .fit-card--02,
+  .fit-card--03,
+  .fit-card--04,
+  .fit-card--05,
+  .fit-card--06 {
+    grid-column: auto;
+    aspect-ratio: auto;
+    min-height: 170px;
+  }
+}
+
+@media (max-width: 767px) {
+  .fit-monk-wrap {
+    display: none;
+  }
+
+  .fit-section {
+    background: var(--bg-page);
+  }
+
+  .fit-section__canvas {
+    min-height: auto;
+  }
+
+  .fit-content {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    padding: 48px var(--space-20) 56px;
+  }
+
+  .fit-title {
+    margin: 0 0 var(--space-24);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .fit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fit-card,
+  .fit-card--01,
+  .fit-card--02,
+  .fit-card--03,
+  .fit-card--04,
+  .fit-card--05,
+  .fit-card--06 {
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 21px;
+    gap: var(--space-16);
+    border-radius: var(--space-20);
+    border: 0;
+    box-shadow:
+      0 2px 6px rgba(48, 58, 53, 0.03),
+      0 8px 24px -6px rgba(48, 58, 53, 0.06);
+  }
+
+  .fit-card--06 {
+    margin-top: 10px;
+  }
+
+  .fit-card:hover {
+    transform: none;
+    box-shadow:
+      0 2px 6px rgba(48, 58, 53, 0.03),
+      0 8px 24px -6px rgba(48, 58, 53, 0.06);
+  }
+
+  .fit-card__medallion {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--space-12);
+  }
+
+  .fit-card__medallion img {
+    width: 19px;
+    height: 19px;
+  }
+
+  .fit-card__badge {
+    padding: 5px 13px;
+    font-size: var(--space-12);
+    line-height: 18px;
+    border: 0;
+  }
+
+  .fit-card__text,
+  .fit-card__text--narrow {
+    max-width: none;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: -0.015em;
+  }
+}

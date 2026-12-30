@@ -122,8 +122,11 @@
 }
 
 .pain-card__num {
-  height: 28px;
-  padding: 0 var(--space-16);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
   font-size: var(--text-caption);
   font-weight: 700;
   letter-spacing: 0.02em;

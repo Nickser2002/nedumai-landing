@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Стеклянный круговой таймер мини-аппа, пресеты и экран активного таймера
+   ========================================================================== */
+
+.miniapp-dial-zone {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.timer-dial {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 50%;
+}
+
+.timer-dial__glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(110, 152, 129, 0.34) 0%,
+    rgba(154, 190, 168, 0.16) 52%,
+    rgba(154, 190, 168, 0) 76%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.timer-dial__glass {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.68) 55%,
+    rgba(248, 251, 248, 0.56) 100%
+  );
+  box-shadow:
+    0 16px 32px -8px rgba(48, 58, 53, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 8px rgba(101, 125, 112, 0.08);
+  pointer-events: none;
+}
+
+.timer-dial__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.timer-dial__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.timer-dial__minutes {
+  font-size: var(--miniapp-dial-text);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-dial__unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 12px 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+  color: var(--color-primary);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.timer-dial__knob {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 3px 8px rgba(48, 58, 53, 0.24),
+    inset 0 1px 1px var(--color-on-primary);
+  pointer-events: none;
+  transition: left 0.24s var(--ease-out), top 0.24s var(--ease-out), transform 0.14s ease;
+}
+
+.timer-dial__knob-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* Сегментный выбор длительности и кнопка старта */
+.miniapp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.miniapp-picker-label {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.miniapp-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft);
+}
+
+.seg-btn {
+  height: 38px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+.seg-btn:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.seg-btn.is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 6px rgba(48, 58, 53, 0.2);
+}
+
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
+.miniapp-start-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.miniapp-start-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.miniapp-start-btn:active {
+  transform: scale(0.98);
+}
+
+/* Тёмный экран активного таймера */
+.miniapp-timer-overlay {
+  position: absolute;
+  inset: 44px 0 75px;
+  z-index: 4;
+  background: var(--color-timer);
+  color: var(--color-on-primary);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.miniapp-timer-overlay[hidden] {
+  display: none;
+}
+
+.timer-overlay-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(101, 125, 112, 0.45), transparent 58%),
+    radial-gradient(circle at 80% 75%, rgba(42, 178, 122, 0.28), transparent 60%);
+  pointer-events: none;
+}
+
+.timer-overlay-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.timer-overlay-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timer-overlay-head span {
+  font-size: var(--text-caption);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.timer-overlay-head strong {
+  font-size: var(--miniapp-title);
+  font-weight: 600;
+}
+
+.timer-overlay-clock {
+  font-size: var(--miniapp-dial-text);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  padding: 22px 32px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timer-overlay-hint {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 270px;
+}
+
+.timer-overlay-stop {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-on-primary);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timer-overlay-stop:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

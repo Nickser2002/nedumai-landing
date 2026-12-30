@@ -75,9 +75,9 @@
 
     if (dialEl) {
       dialEl.setAttribute('aria-valuenow', String(currentMinutes));
-      const size = dialEl.clientWidth || 134;
+      const size = dialEl.clientWidth || 214;
       const scale = size / 214;
-      const knobSize = 17;
+      const knobSize = 24;
       const knobX = (CX + RING_R * Math.sin(rad)) * scale - knobSize / 2;
       const knobY = (CY - RING_R * Math.cos(rad)) * scale - knobSize / 2;
       if (knobEl) {
@@ -87,7 +87,8 @@
     }
 
     if (dotsGroup) {
-      const dots = [];
+      const svgNs = 'http://www.w3.org/2000/svg';
+      const dotNodes = [];
       for (let i = 0; i < 12; i += 1) {
         const mark = i * 5;
         const a = (mark / 60) * Math.PI * 2;
@@ -99,11 +100,16 @@
         const r = isFilled ? (baseR * 1.12).toFixed(2) : String(baseR);
         const fill = isFilled ? '#657D70' : '#303A35';
         const opacity = isFilled ? '0.88' : '0.18';
-        dots.push(
-          `<circle cx="${dx}" cy="${dy}" r="${r}" fill="${fill}" fill-opacity="${opacity}" />`,
-        );
+
+        const circle = document.createElementNS(svgNs, 'circle');
+        circle.setAttribute('cx', dx);
+        circle.setAttribute('cy', dy);
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', fill);
+        circle.setAttribute('fill-opacity', opacity);
+        dotNodes.push(circle);
       }
-      dotsGroup.innerHTML = dots.join('');
+      dotsGroup.replaceChildren(...dotNodes);
     }
   }
 

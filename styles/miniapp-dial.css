@@ -10,8 +10,8 @@
 
 .timer-dial {
   position: relative;
-  width: 214px;
-  height: 214px;
+  width: 204px;
+  height: 204px;
   cursor: pointer;
   user-select: none;
   border-radius: 50%;
@@ -44,7 +44,7 @@
   box-shadow:
     0 16px 32px -8px rgba(48, 58, 53, 0.12),
     inset 0 2px 3px rgba(255, 255, 255, 0.96),
-    inset 0 -3px 8px rgba(101, 125, 112, 0.08);
+    inset 0 -3px 8px rgba(91, 115, 102, 0.08);
   pointer-events: none;
 }
 
@@ -64,7 +64,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-8);
   pointer-events: none;
 }
 
@@ -81,13 +81,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 12px 3px;
+  padding: 0 var(--space-16);
   border-radius: var(--radius-pill);
   background: var(--color-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   font-size: var(--text-caption);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.4;
 }
 
 .timer-dial__knob {
@@ -117,11 +117,11 @@
 .miniapp-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .miniapp-picker-label {
-  font-size: var(--text-body);
+  font-size: var(--miniapp-body);
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -129,13 +129,14 @@
 .miniapp-segmented {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 4px;
+  gap: var(--space-8);
+  padding: var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--color-soft);
 }
 
 .seg-btn {
-  height: 38px;
+  height: 34px;
   border-radius: var(--radius-pill);
   font-size: var(--text-caption);
   font-weight: 600;
@@ -149,13 +150,18 @@
 }
 
 .seg-btn:hover:not(.is-active) {
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.58);
 }
 
 .seg-btn.is-active {
   background: var(--color-primary);
   color: var(--color-on-primary);
   box-shadow: 0 2px 6px rgba(48, 58, 53, 0.2);
+}
+
+.seg-btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
 }
 
 .seg-btn:active {
@@ -168,7 +174,7 @@
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-size: var(--text-body);
+  font-size: var(--miniapp-body);
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.18s ease, transform 0.12s ease;
@@ -178,6 +184,11 @@
   background: var(--color-primary-hover);
 }
 
+.miniapp-start-btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
 .miniapp-start-btn:active {
   transform: scale(0.98);
 }
@@ -185,11 +196,11 @@
 /* Тёмный экран активного таймера */
 .miniapp-timer-overlay {
   position: absolute;
-  inset: 44px 0 75px;
+  inset: 44px 0 74px;
   z-index: 4;
   background: var(--color-timer);
   color: var(--color-on-primary);
-  padding: 24px 20px;
+  padding: var(--space-24) var(--space-16);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -204,7 +215,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgba(101, 125, 112, 0.45), transparent 58%),
+    radial-gradient(circle at 20% 20%, rgba(91, 115, 102, 0.45), transparent 58%),
     radial-gradient(circle at 80% 75%, rgba(42, 178, 122, 0.28), transparent 60%);
   pointer-events: none;
 }
@@ -215,18 +226,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-16);
 }
 
 .timer-overlay-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-8);
 }
 
 .timer-overlay-head span {
   font-size: var(--text-caption);
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .timer-overlay-head strong {
@@ -240,7 +251,7 @@
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  padding: 22px 32px;
+  padding: var(--space-24) var(--space-32);
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -249,13 +260,13 @@
   margin: 0;
   font-size: var(--text-caption);
   line-height: 1.48;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.8);
   max-width: 270px;
 }
 
 .timer-overlay-stop {
   height: 44px;
-  padding: 0 22px;
+  padding: 0 var(--space-24);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.16);
   color: var(--color-on-primary);
@@ -266,4 +277,9 @@
 
 .timer-overlay-stop:hover {
   background: rgba(255, 255, 255, 0.24);
+}
+
+.timer-overlay-stop:focus-visible {
+  outline: 2px solid var(--color-on-primary);
+  outline-offset: 2px;
 }

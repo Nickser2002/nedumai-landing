@@ -16,7 +16,8 @@
   let toastTimer = 0;
 
   document.querySelectorAll('[data-section-preview]').forEach((link) => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
       const name = link.getAttribute('data-section-preview');
       if (!toast || !toastText || !name) return;
       toastText.textContent = `Раздел «${name}» — на следующем этапе после утверждения первых 2 экранов`;

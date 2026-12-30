@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: var(--space-96);
   overflow-x: clip;
 }
 
@@ -28,7 +28,7 @@ body {
 }
 
 ::selection {
-  background: rgba(101, 125, 112, 0.2);
+  background: rgba(91, 115, 102, 0.2);
   color: var(--color-ink);
 }
 
@@ -54,16 +54,16 @@ button {
 }
 
 :focus-visible {
-  outline: none;
-  box-shadow: var(--ring-focus);
+  outline: var(--focus-outline);
+  outline-offset: 3px;
 }
 
 .skip-link {
   position: fixed;
-  top: -60px;
-  left: 16px;
+  top: -64px;
+  left: var(--space-16);
   z-index: 200;
-  padding: 10px 16px;
+  padding: var(--space-8) var(--space-16);
   border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-on-primary);
@@ -73,7 +73,7 @@ button {
 }
 
 .skip-link:focus {
-  top: 14px;
+  top: var(--space-16);
 }
 
 .container {

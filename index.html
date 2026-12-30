@@ -6,13 +6,13 @@
     <title>Недумай — ежедневная медитация в тишине</title>
     <meta
       name="description"
-      content="Ежедневная медитация в тишине — от 15 минут без музыки и костылей. Мини-приложение «Недумай» в MAX."
+      content="Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой. Начни с 7 дней: по 15 минут в удобное время."
     />
     <meta name="theme-color" content="#F6F4EF" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23657D70'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235B7366'/%3E%3C/svg%3E"
     />
     <link rel="preload" href="./assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles/tokens.css" />
@@ -37,9 +37,9 @@
         </a>
 
         <nav class="nav-links" aria-label="Основная навигация">
-          <a href="#state" class="nav-link" data-section-preview="Как проходит">Как проходит</a>
-          <a href="#state" class="nav-link" data-section-preview="О ведущем">О ведущем</a>
-          <a href="#state" class="nav-link" data-section-preview="Вопросы">Вопросы</a>
+          <a href="#how" class="nav-link" data-section-preview="Как проходит">Как проходит</a>
+          <a href="#coach" class="nav-link" data-section-preview="О ведущем">О ведущем</a>
+          <a href="#faq" class="nav-link" data-section-preview="Вопросы">Вопросы</a>
         </nav>
 
         <div class="header-actions">
@@ -57,7 +57,7 @@
 
     <main id="main-content">
       <!-- ==================================================================
-           ЭКРАН 01 · ПЕРВЫЙ ЭКРАН (HERO)
+           ЭКРАН 01 — ПЕРВЫЙ ЭКРАН (HERO)
            ================================================================== -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="container hero-grid">
@@ -65,8 +65,9 @@
             <h1 class="hero-title" id="hero-title">Твоя голова не должна работать 24/7</h1>
 
             <p class="hero-lead">
-              Ты постоянно что-то делаешь, решаешь, планируешь, бежишь… но как будто отсутствуешь
-              в своей жизни. Не позволяй мыслям управлять собой.
+              Челлендж «Недумай» помогает сделать практику внутренней тишины ежедневной привычкой.
+              Начни с 7 дней: по 15 минут в удобное время, с простыми заданиями и личными ответами
+              ведущего.
             </p>
 
             <div class="hero-cta-group">
@@ -87,43 +88,32 @@
             </div>
 
             <div class="hero-proof" aria-label="Статистика практики">
-              <span class="hero-proof__dot" aria-hidden="true"></span>
-              <strong class="hero-proof__value">12 000+</strong>
-              <span class="hero-proof__label">
-                минут в тишине<span class="proof-desktop-only"> провели участники</span>
+              <span class="hero-proof__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 17 17" fill="none">
+                  <path
+                    d="M14.875 8.5C14.875 12.0208 12.0208 14.875 8.5 14.875C4.97918 14.875 2.125 12.0208 2.125 8.5C2.125 4.97918 4.97918 2.125 8.5 2.125C12.0208 2.125 14.875 4.97918 14.875 8.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M8.5 5.3125V8.5L10.625 9.5625"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </span>
+              <div class="hero-proof__texts">
+                <strong class="hero-proof__value">12 000+</strong>
+                <span class="hero-proof__label">минут в тишине провели участники</span>
+              </div>
             </div>
           </div>
 
-          <!-- Правый визуальный блок: реальный экран мини-аппа + маскот-монах -->
+          <!-- Правый визуальный блок: свободно парящий экран мини-аппа -->
           <div class="hero-stage">
             <div class="hero-stage__inner">
-              <!-- Маскот с облачком (на мобильном над телефоном, на десктопе справа) -->
-              <div class="mascot-cluster">
-                <div class="speech-bubble" role="note" aria-label="Сообщение маскота">
-                  <p>
-                    Привет! Это ежедневная медитация в тишине — от 15 минут без музыки и костылей.
-                  </p>
-                </div>
-
-                <div class="thought-dots" aria-hidden="true">
-                  <span class="thought-dot thought-dot--lg"></span>
-                  <span class="thought-dot thought-dot--sm"></span>
-                </div>
-
-                <div class="mascot-wrap">
-                  <img
-                    src="./assets/img/mascot-monk.webp"
-                    alt="Маскот «Недумай» — монах медитирует на подушке рядом со спящим котом"
-                    class="mascot-img"
-                    width="640"
-                    height="512"
-                    decoding="async"
-                  />
-                </div>
-              </div>
-
-              <!-- Реалистичный мокап телефона с живым экраном мини-приложения -->
               <div class="device-wrap">
                 <div
                   class="device-frame"
@@ -133,299 +123,299 @@
                 >
                   <div class="device-viewport">
                     <div class="device-screen" id="miniapp-screen">
-                    <!-- iOS Status Bar -->
-                    <div class="ios-status-bar" aria-hidden="true">
-                      <span class="ios-time">9:45</span>
-                      <span class="ios-levels">
-                        <svg width="18" height="12" viewBox="0 0 15 10" fill="none">
-                          <rect x="0.5" y="6.2" width="2.2" height="3.3" rx="0.7" fill="currentColor" />
-                          <rect x="3.9" y="4.5" width="2.2" height="5" rx="0.7" fill="currentColor" />
-                          <rect x="7.3" y="2.5" width="2.2" height="7" rx="0.7" fill="currentColor" />
-                          <rect x="10.7" y="0.6" width="2.2" height="8.9" rx="0.7" fill="currentColor" />
-                        </svg>
-                        <svg width="16" height="12" viewBox="0 0 14 10" fill="none">
-                          <path
-                            d="M1.2 3.3C4.4 0.5 9.6 0.5 12.8 3.3M3.3 5.5C5.4 3.7 8.6 3.7 10.7 5.5M5.5 7.7C6.4 6.9 7.6 6.9 8.5 7.7"
-                            stroke="currentColor"
-                            stroke-width="1.35"
-                            stroke-linecap="round"
-                          />
-                          <circle cx="7" cy="9.2" r="0.9" fill="currentColor" />
-                        </svg>
-                        <svg width="24" height="12" viewBox="0 0 21 10" fill="none">
-                          <rect
-                            x="0.6"
-                            y="0.6"
-                            width="17.2"
-                            height="8.8"
-                            rx="2.3"
-                            stroke="currentColor"
-                            stroke-opacity="0.45"
-                            stroke-width="1.1"
-                          />
-                          <rect x="2" y="2" width="14.4" height="6" rx="1.2" fill="currentColor" />
-                          <path
-                            d="M19 3.4V6.6C19.6 6.3 20 5.7 20 5C20 4.3 19.6 3.7 19 3.4Z"
-                            fill="currentColor"
-                            fill-opacity="0.55"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-
-                    <!-- MAX App Shell -->
-                    <div class="miniapp-shell">
-                      <div class="miniapp-topbar" aria-hidden="true">
-                        <span class="miniapp-topbar__icon">
-                          <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                      <!-- iOS Status Bar -->
+                      <div class="ios-status-bar" aria-hidden="true">
+                        <span class="ios-time">9:45</span>
+                        <span class="ios-levels">
+                          <svg width="18" height="12" viewBox="0 0 15 10" fill="none">
+                            <rect x="0.5" y="6.2" width="2.2" height="3.3" rx="0.7" fill="currentColor" />
+                            <rect x="3.9" y="4.5" width="2.2" height="5" rx="0.7" fill="currentColor" />
+                            <rect x="7.3" y="2.5" width="2.2" height="7" rx="0.7" fill="currentColor" />
+                            <rect x="10.7" y="0.6" width="2.2" height="8.9" rx="0.7" fill="currentColor" />
+                          </svg>
+                          <svg width="16" height="12" viewBox="0 0 14 10" fill="none">
                             <path
-                              d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
+                              d="M1.2 3.3C4.4 0.5 9.6 0.5 12.8 3.3M3.3 5.5C5.4 3.7 8.6 3.7 10.7 5.5M5.5 7.7C6.4 6.9 7.6 6.9 8.5 7.7"
                               stroke="currentColor"
-                              stroke-width="1.6"
+                              stroke-width="1.35"
                               stroke-linecap="round"
+                            />
+                            <circle cx="7" cy="9.2" r="0.9" fill="currentColor" />
+                          </svg>
+                          <svg width="24" height="12" viewBox="0 0 21 10" fill="none">
+                            <rect
+                              x="0.6"
+                              y="0.6"
+                              width="17.2"
+                              height="8.8"
+                              rx="2.3"
+                              stroke="currentColor"
+                              stroke-opacity="0.45"
+                              stroke-width="1.1"
+                            />
+                            <rect x="2" y="2" width="14.4" height="6" rx="1.2" fill="currentColor" />
+                            <path
+                              d="M19 3.4V6.6C19.6 6.3 20 5.7 20 5C20 4.3 19.6 3.7 19 3.4Z"
+                              fill="currentColor"
+                              fill-opacity="0.55"
                             />
                           </svg>
                         </span>
-                        <span class="miniapp-topbar__title">Не думай</span>
-                        <span class="miniapp-topbar__icon">
-                          <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-                            <circle cx="8" cy="3.5" r="1.1" fill="currentColor" />
-                            <circle cx="8" cy="8" r="1.1" fill="currentColor" />
-                            <circle cx="8" cy="12.5" r="1.1" fill="currentColor" />
-                          </svg>
-                        </span>
                       </div>
 
-                      <!-- Main Practice Content -->
-                      <div class="miniapp-body" id="miniapp-home-view">
-                        <div class="miniapp-head">
-                          <div class="miniapp-day">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                              <rect
-                                x="3"
-                                y="4.5"
-                                width="18"
-                                height="16.5"
-                                rx="3.5"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                              />
+                      <!-- MAX App Shell -->
+                      <div class="miniapp-shell">
+                        <div class="miniapp-topbar" aria-hidden="true">
+                          <span class="miniapp-topbar__icon">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
                               <path
-                                d="M8 2.5V6M16 2.5V6M3 9.5H21"
+                                d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
                                 stroke="currentColor"
-                                stroke-width="1.8"
+                                stroke-width="1.6"
                                 stroke-linecap="round"
                               />
                             </svg>
-                            <span>День 1 из 7</span>
-                          </div>
-                          <div class="miniapp-title">Остановиться</div>
-                        </div>
-
-                        <div class="miniapp-task-card">
-                          <p class="miniapp-task-text">
-                            Учимся замечать шум в голове и оставаться в неподвижности.
-                          </p>
-                          <button
-                            type="button"
-                            class="miniapp-instruction-btn"
-                            id="instruction-toggle"
-                            aria-expanded="false"
-                          >
-                            <span>Полная инструкция к практике</span>
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                              <path
-                                d="M6 3.5L10.5 8L6 12.5"
-                                stroke="currentColor"
-                                stroke-width="1.7"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
+                          </span>
+                          <span class="miniapp-topbar__title">Не думай</span>
+                          <span class="miniapp-topbar__icon">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                              <circle cx="8" cy="3.5" r="1.1" fill="currentColor" />
+                              <circle cx="8" cy="8" r="1.1" fill="currentColor" />
+                              <circle cx="8" cy="12.5" r="1.1" fill="currentColor" />
                             </svg>
-                          </button>
-                          <div class="miniapp-instruction-drawer" id="instruction-drawer" hidden>
-                            Сядь ровно на стул или подушку, положи телефон перед собой и проведи
-                            выбранное время в тишине — без музыки и оценки мыслей.
-                          </div>
+                          </span>
                         </div>
 
-                        <!-- Интерактивный стеклянный круговой таймер из nedumay-miniapp -->
-                        <div class="miniapp-dial-zone">
-                          <div
-                            class="timer-dial"
-                            id="miniapp-dial"
-                            role="slider"
-                            tabindex="0"
-                            aria-label="Длительность практики в минутах"
-                            aria-valuemin="5"
-                            aria-valuemax="60"
-                            aria-valuenow="15"
-                          >
-                            <div class="timer-dial__glow" aria-hidden="true"></div>
-                            <div class="timer-dial__glass" aria-hidden="true"></div>
-                            <svg
-                              class="timer-dial__svg"
-                              id="dial-svg"
-                              viewBox="0 0 214 214"
-                              fill="none"
-                              aria-hidden="true"
+                        <!-- Main Practice Content -->
+                        <div class="miniapp-body" id="miniapp-home-view">
+                          <div class="miniapp-head">
+                            <div class="miniapp-day">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect
+                                  x="3"
+                                  y="4.5"
+                                  width="18"
+                                  height="16.5"
+                                  rx="3.5"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                />
+                                <path
+                                  d="M8 2.5V6M16 2.5V6M3 9.5H21"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                />
+                              </svg>
+                              <span>День 1 из 7</span>
+                            </div>
+                            <div class="miniapp-title">Остановиться</div>
+                          </div>
+
+                          <div class="miniapp-task-card">
+                            <p class="miniapp-task-text">
+                              Учимся замечать шум в голове и оставаться в неподвижности.
+                            </p>
+                            <button
+                              type="button"
+                              class="miniapp-instruction-btn"
+                              id="instruction-toggle"
+                              aria-expanded="false"
                             >
-                              <defs>
-                                <linearGradient
-                                  id="nd-dial-grad"
-                                  gradientUnits="userSpaceOnUse"
-                                  x1="107"
-                                  y1="27"
-                                  x2="175"
-                                  y2="187"
-                                >
-                                  <stop offset="0%" stop-color="#8EAE9C" />
-                                  <stop offset="52%" stop-color="#657D70" />
-                                  <stop offset="100%" stop-color="#465C50" />
-                                </linearGradient>
-                                <filter
-                                  id="nd-dial-glow"
-                                  filterUnits="userSpaceOnUse"
-                                  x="-20"
-                                  y="-20"
-                                  width="254"
-                                  height="254"
-                                >
-                                  <feDropShadow
-                                    dx="0"
-                                    dy="3"
-                                    stdDeviation="3.5"
-                                    flood-color="#566E61"
-                                    flood-opacity="0.26"
-                                  />
-                                </filter>
-                              </defs>
-
-                              <circle
-                                cx="107"
-                                cy="107"
-                                r="80"
-                                stroke="rgba(216, 226, 218, 0.78)"
-                                stroke-width="15.5"
-                              />
-                              <g id="dial-dots"></g>
-                              <path
-                                id="dial-arc"
-                                d=""
-                                stroke="url(#nd-dial-grad)"
-                                stroke-width="15.5"
-                                stroke-linecap="round"
-                                filter="url(#nd-dial-glow)"
-                              />
-                            </svg>
-
-                            <div class="timer-dial__center" aria-hidden="true">
-                              <span class="timer-dial__minutes" id="dial-minutes">15</span>
-                              <span class="timer-dial__unit">мин</span>
-                            </div>
-
-                            <div class="timer-dial__knob" id="dial-knob" aria-hidden="true">
-                              <span class="timer-dial__knob-dot"></span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <!-- Выбор длительности + CTA -->
-                        <div class="miniapp-controls">
-                          <div class="miniapp-picker-label">Включить таймер</div>
-                          <div class="miniapp-segmented" role="group" aria-label="Выбор длительности">
-                            <button type="button" class="seg-btn is-active" data-minutes="15">
-                              15 мин
+                              <span>Полная инструкция к практике</span>
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path
+                                  d="M6 3.5L10.5 8L6 12.5"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
                             </button>
-                            <button type="button" class="seg-btn" data-minutes="25">25 мин</button>
-                            <button type="button" class="seg-btn" data-minutes="custom">Своё</button>
+                            <div class="miniapp-instruction-drawer" id="instruction-drawer" hidden>
+                              Сядь ровно на стул или подушку, положи телефон перед собой и проведи
+                              выбранное время в тишине — без музыки и оценки мыслей.
+                            </div>
                           </div>
-                          <button type="button" class="miniapp-start-btn" id="miniapp-start-btn">
-                            Начать практику
-                          </button>
-                        </div>
-                      </div>
 
-                      <!-- Режим активного таймера при клике «Начать практику» внутри превью -->
-                      <div class="miniapp-timer-overlay" id="miniapp-timer-overlay" hidden>
-                        <div class="timer-overlay-aurora" aria-hidden="true"></div>
-                        <div class="timer-overlay-content">
-                          <div class="timer-overlay-head">
-                            <span>День 1 из 7</span>
-                            <strong>Остановиться</strong>
+                          <!-- Интерактивный стеклянный круговой таймер из nedumay-miniapp -->
+                          <div class="miniapp-dial-zone">
+                            <div
+                              class="timer-dial"
+                              id="miniapp-dial"
+                              role="slider"
+                              tabindex="0"
+                              aria-label="Длительность практики в минутах"
+                              aria-valuemin="5"
+                              aria-valuemax="60"
+                              aria-valuenow="15"
+                            >
+                              <div class="timer-dial__glow" aria-hidden="true"></div>
+                              <div class="timer-dial__glass" aria-hidden="true"></div>
+                              <svg
+                                class="timer-dial__svg"
+                                id="dial-svg"
+                                viewBox="0 0 214 214"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <defs>
+                                  <linearGradient
+                                    id="nd-dial-grad"
+                                    gradientUnits="userSpaceOnUse"
+                                    x1="107"
+                                    y1="27"
+                                    x2="175"
+                                    y2="187"
+                                  >
+                                    <stop offset="0%" stop-color="#8EAE9C" />
+                                    <stop offset="52%" stop-color="#5B7366" />
+                                    <stop offset="100%" stop-color="#41544A" />
+                                  </linearGradient>
+                                  <filter
+                                    id="nd-dial-glow"
+                                    filterUnits="userSpaceOnUse"
+                                    x="-20"
+                                    y="-20"
+                                    width="254"
+                                    height="254"
+                                  >
+                                    <feDropShadow
+                                      dx="0"
+                                      dy="3"
+                                      stdDeviation="3.5"
+                                      flood-color="#566E61"
+                                      flood-opacity="0.26"
+                                    />
+                                  </filter>
+                                </defs>
+
+                                <circle
+                                  cx="107"
+                                  cy="107"
+                                  r="80"
+                                  stroke="rgba(216, 226, 218, 0.78)"
+                                  stroke-width="15.5"
+                                />
+                                <g id="dial-dots"></g>
+                                <path
+                                  id="dial-arc"
+                                  d=""
+                                  stroke="url(#nd-dial-grad)"
+                                  stroke-width="15.5"
+                                  stroke-linecap="round"
+                                  filter="url(#nd-dial-glow)"
+                                />
+                              </svg>
+
+                              <div class="timer-dial__center" aria-hidden="true">
+                                <span class="timer-dial__minutes" id="dial-minutes">15</span>
+                                <span class="timer-dial__unit">мин</span>
+                              </div>
+
+                              <div class="timer-dial__knob" id="dial-knob" aria-hidden="true">
+                                <span class="timer-dial__knob-dot"></span>
+                              </div>
+                            </div>
                           </div>
-                          <div class="timer-overlay-clock" id="timer-overlay-clock">14:58</div>
-                          <p class="timer-overlay-hint">
-                            Таймер идёт в тишине — поставь телефон перед собой и закрой глаза.
-                          </p>
-                          <button type="button" class="timer-overlay-stop" id="miniapp-stop-btn">
-                            Вернуться к настройке
-                          </button>
-                        </div>
-                      </div>
 
-                      <!-- Нижняя плавающая стеклянная панель навигации -->
-                      <div class="miniapp-tabbar-wrap">
-                        <nav class="miniapp-tabbar" aria-label="Навигация мини-приложения">
-                          <span class="miniapp-tab is-active">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                              <path
-                                d="M7.5 5.4C7.5 4.5 8.5 3.9 9.3 4.4L18.4 10.5C19.1 11 19.1 12 18.4 12.5L9.3 18.6C8.5 19.1 7.5 18.5 7.5 17.6V5.4Z"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linejoin="round"
-                              />
-                            </svg>
-                            <span>Практика</span>
-                          </span>
-                          <span class="miniapp-tab">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                              <path
-                                d="M5 19V13M12 19V7M19 19V10"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                              />
-                            </svg>
-                            <span>Прогресс</span>
-                          </span>
-                          <span class="miniapp-tab">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                              <path
-                                d="M8 4H16V10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10V4Z"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                              />
-                              <path
-                                d="M8 6H5.5C4.7 6 4 6.7 4 7.5V8.5C4 9.9 5.1 11 6.5 11H8M16 6H18.5C19.3 6 20 6.7 20 7.5V8.5C20 9.9 18.9 11 17.5 11H16M12 14V18.5M9 19.5H15"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                              />
-                            </svg>
-                            <span>Рейтинг</span>
-                          </span>
-                          <span class="miniapp-tab">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                              <path
-                                d="M5 5.5C5 4.4 5.9 3.5 7 3.5H18V18.5H7C5.9 18.5 5 19.4 5 20.5V5.5Z"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linejoin="round"
-                              />
-                              <path
-                                d="M5 17.5H18"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                              />
-                            </svg>
-                            <span>Библиотека</span>
-                          </span>
-                        </nav>
-                        <div class="ios-home-indicator" aria-hidden="true"></div>
+                          <!-- Выбор длительности + CTA -->
+                          <div class="miniapp-controls">
+                            <div class="miniapp-picker-label">Включить таймер</div>
+                            <div class="miniapp-segmented" role="group" aria-label="Выбор длительности">
+                              <button type="button" class="seg-btn is-active" data-minutes="15">
+                                15 мин
+                              </button>
+                              <button type="button" class="seg-btn" data-minutes="25">25 мин</button>
+                              <button type="button" class="seg-btn" data-minutes="custom">Своё</button>
+                            </div>
+                            <button type="button" class="miniapp-start-btn" id="miniapp-start-btn">
+                              Начать практику
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Режим активного таймера при клике «Начать практику» внутри превью -->
+                        <div class="miniapp-timer-overlay" id="miniapp-timer-overlay" hidden>
+                          <div class="timer-overlay-aurora" aria-hidden="true"></div>
+                          <div class="timer-overlay-content">
+                            <div class="timer-overlay-head">
+                              <span>День 1 из 7</span>
+                              <strong>Остановиться</strong>
+                            </div>
+                            <div class="timer-overlay-clock" id="timer-overlay-clock">14:58</div>
+                            <p class="timer-overlay-hint">
+                              Таймер идёт в тишине — поставь телефон перед собой и закрой глаза.
+                            </p>
+                            <button type="button" class="timer-overlay-stop" id="miniapp-stop-btn">
+                              Вернуться к настройке
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Нижняя плавающая стеклянная панель навигации -->
+                        <div class="miniapp-tabbar-wrap">
+                          <nav class="miniapp-tabbar" aria-label="Навигация мини-приложения">
+                            <span class="miniapp-tab is-active">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                  d="M7.5 5.4C7.5 4.5 8.5 3.9 9.3 4.4L18.4 10.5C19.1 11 19.1 12 18.4 12.5L9.3 18.6C8.5 19.1 7.5 18.5 7.5 17.6V5.4Z"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
+                              <span>Практика</span>
+                            </span>
+                            <span class="miniapp-tab">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                  d="M5 19V13M12 19V7M19 19V10"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                />
+                              </svg>
+                              <span>Прогресс</span>
+                            </span>
+                            <span class="miniapp-tab">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                  d="M8 4H16V10C16 12.2 14.2 14 12 14C9.8 14 8 12.2 8 10V4Z"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                />
+                                <path
+                                  d="M8 6H5.5C4.7 6 4 6.7 4 7.5V8.5C4 9.9 5.1 11 6.5 11H8M16 6H18.5C19.3 6 20 6.7 20 7.5V8.5C20 9.9 18.9 11 17.5 11H16M12 14V18.5M9 19.5H15"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                />
+                              </svg>
+                              <span>Рейтинг</span>
+                            </span>
+                            <span class="miniapp-tab">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                  d="M5 5.5C5 4.4 5.9 3.5 7 3.5H18V18.5H7C5.9 18.5 5 19.4 5 20.5V5.5Z"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linejoin="round"
+                                />
+                                <path
+                                  d="M5 17.5H18"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                />
+                              </svg>
+                              <span>Библиотека</span>
+                            </span>
+                          </nav>
+                          <div class="ios-home-indicator" aria-hidden="true"></div>
+                        </div>
                       </div>
                     </div>
-                  </div>
                   </div>
                 </div>
               </div>
@@ -435,118 +425,155 @@
       </section>
 
       <!-- ==================================================================
-           ЭКРАН 02 · «ЧТО ИЗ ЭТОГО ПРО ТЕБЯ?»
+           ЭКРАН 02 — «ЧТО ИЗ ЭТОГО ПРО ТЕБЯ?»
            ================================================================== -->
       <section class="state-section" id="state" aria-labelledby="state-title">
-        <div class="container">
+        <div class="container state-layout">
+          <div class="state-monk">
+            <img
+              src="./assets/img/mascot-monk.webp"
+              alt="Монах с котиком указывает на карточки с описанием состояний"
+              class="state-monk__img"
+              width="499"
+              height="708"
+              decoding="async"
+            />
+          </div>
+
           <div class="state-content">
             <h2 class="section-title" id="state-title">Что из этого про тебя?</h2>
 
             <div class="pain-grid">
-              <article class="pain-card ui-card">
+              <article class="pain-card pain-card--01 ui-card">
                 <div class="pain-card__top">
-                  <span class="ui-badge pain-card__num">01</span>
                   <span class="pain-card__icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                       <path
-                        d="M12 3V5.5M5.6 5.6L7.4 7.4M18.4 5.6L16.6 7.4M4 14H20"
+                        d="M11 2.75V5.5M4.51917 10.0192L6.4625 11.9625M17.4808 10.0192L15.5375 11.9625M1.83333 16.5H20.1667M6.41667 16.5C6.41667 13.9687 8.4687 11.9167 11 11.9167C13.5313 11.9167 15.5833 13.9687 15.5833 16.5"
                         stroke="currentColor"
-                        stroke-width="1.7"
+                        stroke-width="1.65"
                         stroke-linecap="round"
-                      />
-                      <path
-                        d="M7.5 14C7.5 11.5 9.5 9.5 12 9.5C14.5 9.5 16.5 11.5 16.5 14"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
-                      />
-                      <path
-                        d="M6.5 18H17.5"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
+                        stroke-linejoin="round"
                       />
                     </svg>
                   </span>
+                  <span class="ui-badge pain-card__num">01</span>
                 </div>
                 <p class="pain-card__text">Просыпаешься, а мысли уже бегут</p>
               </article>
 
-              <article class="pain-card ui-card">
+              <article class="pain-card pain-card--02 ui-card">
                 <div class="pain-card__top">
-                  <span class="ui-badge pain-card__num">02</span>
                   <span class="pain-card__icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <rect
-                        x="6.5"
-                        y="2.5"
-                        width="11"
-                        height="19"
-                        rx="3"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                      />
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                       <path
-                        d="M10.5 18.5H13.5"
+                        d="M14.6667 3.66823C16.6604 3.67933 17.7402 3.76775 18.4445 4.4721C19.25 5.27755 19.25 6.57391 19.25 9.16664V14.6667C19.25 17.2594 19.25 18.5557 18.4445 19.3612C17.639 20.1667 16.3427 20.1667 13.75 20.1667H8.25C5.65727 20.1667 4.36091 20.1667 3.55546 19.3612C2.75 18.5557 2.75 17.2594 2.75 14.6667V9.16664C2.75 6.57391 2.75 5.27755 3.55546 4.4721C4.2598 3.76775 5.33956 3.67933 7.33333 3.66823"
                         stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
+                        stroke-width="1.65"
+                      />
+                      <path d="M9.625 12.8333H15.5833" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M6.41667 12.8333H6.875" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M6.41667 9.625H6.875" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M6.41667 16.0417H6.875" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M9.625 9.625H15.5833" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M9.625 16.0417H15.5833" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path
+                        d="M8.70833 5.5H13.2917C14.051 5.5 14.6667 4.88439 14.6667 4.125V3.20833C14.6667 2.44894 14.051 1.83333 13.2917 1.83333H8.70833C7.94894 1.83333 7.33333 2.44894 7.33333 3.20833V4.125C7.33333 4.88439 7.94894 5.5 8.70833 5.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.65"
                       />
                     </svg>
                   </span>
+                  <span class="ui-badge pain-card__num">02</span>
+                </div>
+                <p class="pain-card__text">
+                  Весь день в делах и телефоне, а к вечеру голова гудит так, что не получается
+                  выдохнуть.
+                </p>
+              </article>
+
+              <article class="pain-card pain-card--03 ui-card">
+                <div class="pain-card__top">
+                  <span class="pain-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                      <path
+                        d="M7.79167 1.83333H14.2083C15.474 1.83333 16.5 2.85935 16.5 4.125V17.875C16.5 19.1407 15.474 20.1667 14.2083 20.1667H7.79167C6.52601 20.1667 5.5 19.1407 5.5 17.875V4.125C5.5 2.85935 6.52601 1.83333 7.79167 1.83333Z"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                      />
+                      <path d="M10.0833 16.5H11.9167" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="ui-badge pain-card__num">03</span>
                 </div>
                 <p class="pain-card__text">Тянешься к телефону в любую свободную минуту</p>
               </article>
 
-              <article class="pain-card ui-card">
+              <article class="pain-card pain-card--04 ui-card">
                 <div class="pain-card__top">
-                  <span class="ui-badge pain-card__num">03</span>
                   <span class="pain-card__icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                       <path
-                        d="M13.2 3L6 13H12L10.8 21L18 11H12L13.2 3Z"
+                        d="M3.66667 6.41667H14.6667C15.6792 6.41667 16.5 7.23748 16.5 8.25V13.75C16.5 14.7625 15.6792 15.5833 14.6667 15.5833H3.66667C2.65414 15.5833 1.83333 14.7625 1.83333 13.75V8.25C1.83333 7.23748 2.65414 6.41667 3.66667 6.41667Z"
                         stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        stroke-width="1.65"
                       />
+                      <path d="M20.1667 9.625V12.375" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                      <path d="M5.5 9.625V12.375" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" />
                     </svg>
                   </span>
+                  <span class="ui-badge pain-card__num">04</span>
                 </div>
                 <p class="pain-card__text">Вечером хочется сбежать от всех из-за усталости</p>
               </article>
 
-              <article class="pain-card ui-card">
+              <article class="pain-card pain-card--05 ui-card">
                 <div class="pain-card__top">
-                  <span class="ui-badge pain-card__num">04</span>
                   <span class="pain-card__icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                       <path
-                        d="M20.5 13.5A8.5 8.5 0 0 1 10.5 3.5A8.5 8.5 0 1 0 20.5 13.5Z"
+                        d="M19.25 11.7242C19.1058 13.2845 18.5202 14.7715 17.5617 16.0112C16.6032 17.2509 15.3115 18.192 13.8377 18.7243C12.3639 19.2567 10.769 19.3583 9.23954 19.0173C7.7101 18.6762 6.30941 17.9067 5.20137 16.7986C4.09334 15.6906 3.32378 14.2899 2.98275 12.7605C2.64172 11.231 2.74332 9.63608 3.27567 8.16227C3.80802 6.68847 4.74909 5.39675 5.98878 4.43827C7.22846 3.47979 8.71548 2.8942 10.2758 2.75C9.3623 3.98591 8.9227 5.50866 9.03699 7.0413C9.15128 8.57393 9.81187 10.0146 10.8986 11.1014C11.9854 12.1881 13.4261 12.8487 14.9587 12.963C16.4913 13.0773 18.0141 12.6377 19.25 11.7242Z"
                         stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linejoin="round"
-                      />
-                      <path
-                        d="M15 4.5H18L15 7.5H18"
-                        stroke="currentColor"
-                        stroke-width="1.5"
+                        stroke-width="1.65"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                       />
                     </svg>
                   </span>
+                  <span class="ui-badge pain-card__num">05</span>
                 </div>
                 <p class="pain-card__text">Ложишься спать, а мысли в голове крутятся ещё час</p>
               </article>
-            </div>
 
-            <div class="transition-callout" role="note">
-              <span class="transition-callout__arrow" aria-hidden="true">→</span>
-              <p class="transition-callout__text">
-                Пробовал медитировать, но так и не пришёл к регулярности — для этого мы и сделали
-                простую ежедневную систему.
-              </p>
+              <article class="pain-card pain-card--06 ui-card">
+                <div class="pain-card__top">
+                  <span class="pain-card__icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                      <path
+                        d="M13.2917 4.125C13.2917 5.39065 12.2656 6.41667 11 6.41667C9.73436 6.41667 8.70833 5.39065 8.70833 4.125C8.70833 2.85935 9.73436 1.83333 11 1.83333C12.2656 1.83333 13.2917 2.85935 13.2917 4.125Z"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                      />
+                      <path
+                        d="M2.75 15.5833L5.12313 14.3841C5.3541 14.2675 5.5 14.0289 5.5 13.768C5.5 11.0735 7.45956 8.76859 10.0895 8.32562C10.6881 8.22479 11.3119 8.22479 11.9105 8.32562C14.5404 8.76859 16.5 11.0735 16.5 13.768C16.5 14.0289 16.6459 14.2675 16.8768 14.3841L19.25 15.5833"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M11.9167 17.4167L10.0833 18.7917L9.91668 18.9167L9.91512 18.9179C9.47671 19.2466 9.25723 19.4112 9.0254 19.546C8.4826 19.8614 7.88078 20.0621 7.25725 20.1353C6.99066 20.1667 6.716 20.1667 6.16666 20.1667H4.74023C4.14732 20.1667 3.66667 19.6861 3.66667 19.0931C3.66667 18.1078 4.33721 17.249 5.29304 17.01L6.6541 16.6698L6.656 16.6693C6.70186 16.6579 6.72512 16.6521 6.7476 16.6458C7.1221 16.5418 7.45387 16.3215 7.69501 16.0167C7.70969 15.9982 7.72426 15.9788 7.75341 15.9399L8.70833 14.6667M10.0833 18.7917L12.4114 19.6647L12.4118 19.6649C12.9702 19.8742 13.2495 19.979 13.5381 20.0464C13.6875 20.0813 13.8386 20.1087 13.9906 20.1284C14.2846 20.1667 14.583 20.1667 15.1796 20.1667H17.2597C17.8527 20.1667 18.3333 19.6861 18.3333 19.0931C18.3333 18.1078 17.6628 17.249 16.707 17.01L15.3459 16.6698L15.3415 16.6687C15.2973 16.6577 15.2744 16.652 15.2524 16.6458C14.8779 16.5418 14.5461 16.3215 14.305 16.0167C14.2904 15.9982 14.2757 15.9787 14.2466 15.9399L13.2917 14.6667"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="ui-badge pain-card__num">06</span>
+                </div>
+                <p class="pain-card__text">Пробовал медитировать, но так и не пришел к регулярности</p>
+              </article>
             </div>
           </div>
         </div>
